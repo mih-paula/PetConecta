@@ -114,7 +114,8 @@ CREATE TABLE adotante(
 id_adotante INT PRIMARY KEY AUTO_INCREMENT, 
 id_arquivamento_adocao INT NOT NULL UNIQUE, FOREIGN KEY (id_arquivamento_adocao) REFERENCES arquivamento_adocao(id_arquivamento),
 nome_completo VARCHAR(100) NOT NULL, 
-telefone VARCHAR(20) NOT NULL
+telefone VARCHAR(20) NOT NULL, 
+id_endereco VARCHAR(100) NOT NULL, FOREIGN KEY (id_endereco) REFERENCES  endereco(id_endereco)
 ); 
 
 ALTER TABLE ong
