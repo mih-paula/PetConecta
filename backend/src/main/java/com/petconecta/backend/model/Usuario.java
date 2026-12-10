@@ -20,7 +20,7 @@ public class Usuario {
     @Column(nullable = false)
     private Papel papel;
 
-    protected String nomeCompleto;
+    protected String nome;
     protected String telefone;
     protected String email;
     protected String senha;
@@ -33,7 +33,7 @@ public Usuario() {
 
 public Usuario(long id, String nomeCompleto, String telefone, String email, String senha, Boolean ativo) {
      this.id = id;
-     this.nomeCompleto = nomeCompleto;
+     this.nome = nomeCompleto;
      this.telefone = telefone;
      this.email = email;
      this.senha = senha;
@@ -48,12 +48,11 @@ public void setId(int id) {
     this.id = id;
 }
 
-
-    public String getNomeCompleto() {
-        return nomeCompleto;
+    public String getNome() {
+        return nome;
     }
-    public void setNomeCompleto(String nomeCompleto) {
-        this.nomeCompleto = nomeCompleto;
+    public void setNome(String nomeCompleto) {
+        this.nome = nomeCompleto;
     }
 
 
