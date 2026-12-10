@@ -95,4 +95,14 @@ public void setId(int id) {
     public void setDataCriacao(Date dataCriacao) {
         this.dataCriacao = dataCriacao;
     }
+
+    public Papel getPapel() {
+        return papel;
     }
+
+    public void setPapel(Papel papel) {
+        this.papel = papel;
+    }
+}
+
+
