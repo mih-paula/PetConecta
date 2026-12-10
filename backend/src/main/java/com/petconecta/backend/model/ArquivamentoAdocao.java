@@ -27,7 +27,6 @@ public class ArquivamentoAdocao extends Arquivamento{
         this.dataAdocao = dataAdocao;
     }
 
-    @Column
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_adotante", nullable = false)

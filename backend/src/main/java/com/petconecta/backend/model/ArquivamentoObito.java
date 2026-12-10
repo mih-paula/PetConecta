@@ -8,9 +8,6 @@ import java.time.LocalDate;
 @Entity
 public class ArquivamentoObito  extends Arquivamento{
 
-    @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-
     //atributos com getters e setters
 
     private long id_arquivamento_obito;

@@ -13,25 +13,5 @@ import java.util.List;
 @Controller
 public class UsuarioController {
 
-@Autowired
-private UsuarioService usuarioService;
-
-@GetMapping("/login")
-public String exibirPaginaLogin(Model model) {
-    model.addAttribute("Logado", false);
-    return "telaLogin";
-}
-
-@GetMapping("/usuarios/filtrar")
-public String exibirPaginaFiltro(Model model, Usuario usuarioLogado) {
-    List<Animal> animaisFiltrados = usuarioService.filtrarAnimais(usuarioLogado);
-
-    model.addAttribute("listaAnimais", animaisFiltrados);
-
-    return "tela-filtrada";
-}
-
-
-
 
 }
