@@ -98,10 +98,9 @@ data_final DATE
 CREATE TABLE arquivamento(
 id_arquivamento INT PRIMARY KEY AUTO_INCREMENT,
 data_arquivamento DATE NOT NULL,
-tipo ENUM('ADOCAO','OBITO') NOT NULL,
+tipo BOOLEAN NOT NULL COMMENT 'TRUE = ADOCAO, FALSE = OBITO',
 arquivado_por INT NOT NULL, FOREIGN KEY (arquivado_por) REFERENCES usuario(id_usuario),
 id_animal INT NOT NULL UNIQUE, FOREIGN KEY (id_animal) REFERENCES animal(id_animal)
-
 );
 
 CREATE TABLE arquivamento_adocao(
