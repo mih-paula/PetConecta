@@ -1,6 +1,7 @@
 package com.petconecta.backend.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
@@ -9,21 +10,16 @@ import java.time.LocalDate;
 
 public class ArquivamentoAdocao extends Arquivamento{
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     //Atributos com setters e getters
 
-    private Long id;
+    private long id_arquivamento_adocao;
 
-    @Override
-    public Long getId() {
-        return id;
+    public long getId_arquivamento_adocao() {
+        return id_arquivamento_adocao;
     }
 
-    @Override
-    public void setId(Long id) {
-        this.id = id;
+    public void setId_arquivamento_adocao(long id_arquivamento_adocao) {
+        this.id_arquivamento_adocao = id_arquivamento_adocao;
     }
 
     private LocalDate dataAdocao;
@@ -35,5 +31,19 @@ public class ArquivamentoAdocao extends Arquivamento{
         this.dataAdocao = dataAdocao;
     }
 
+
+    @Column
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_adotante", nullable = false)
+    private Adotante idAdotante;
+
+    public Adotante getIdAdotante() {
+        return idAdotante;
+    }
+
+    public void setIdAdotante(Adotante idAdotante) {
+        this.idAdotante = idAdotante;
+    }
 
 }

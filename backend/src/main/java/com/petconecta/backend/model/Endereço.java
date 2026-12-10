@@ -9,14 +9,14 @@ public class Endereço {
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
 
-    private long id;
+    private long id_endereco;
 
-    public long getId() {
-        return id;
+    public long getId_endereco() {
+        return id_endereco;
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public void setId_endereco(long id_endereco) {
+        this.id_endereco = id_endereco;
     }
 
     private String uf;

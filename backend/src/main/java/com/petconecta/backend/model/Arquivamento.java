@@ -7,8 +7,7 @@ import java.time.LocalDate;
 @Table (name = "arquivamento") //mapeamento indicando a tabela
 @Inheritance(strategy = InheritanceType.JOINED) //mapeia as tabelas prórpias das classes filhas
 @Entity
-
-    public abstract class Arquivamento {
+public abstract class Arquivamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -16,14 +15,14 @@ import java.time.LocalDate;
 //atributos com getters e setters
 
     @Column(name = "id_arquivamento", nullable = false)
-    private Long id;
+    private Long id_arquivamento;
 
-    public Long getId() {
-        return id;
+    public Long getId_arquivamento() {
+        return id_arquivamento;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setId_arquivamento(Long id_arquivamento) {
+        this.id_arquivamento = id_arquivamento;
     }
 
     private LocalDate dataArquivamento;
@@ -36,20 +35,17 @@ import java.time.LocalDate;
         this.dataArquivamento = dataArquivamento;
     }
 
-    @Lob
-    @Column(name = "tipo", nullable = false)
-    private String tipo; //provavelmente terei que voltar para checar e consertar
+    boolean tipo;
 
-    public String getTipo() {
+    public boolean isTipo() {
         return tipo;
     }
 
-    public void setTipo(String tipo) {
+    public void setTipo(boolean tipo) {
         this.tipo = tipo;
     }
 
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false) //relacionamento muitos para um
+    @ManyToOne(fetch = FetchType.LAZY, optional = false) //relacionamento muitos para um com usuário
     @JoinColumn(name = "arquivado_por", nullable = false)
     private Usuario arquivadoPor;
 

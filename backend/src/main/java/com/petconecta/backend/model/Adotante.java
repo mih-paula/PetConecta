@@ -20,16 +20,6 @@ public class Adotante {
         this.id = id;
     }
 
-    private long idArquivamentoAdocao;
-
-    public long getIdArquivamentoAdocao() {
-        return idArquivamentoAdocao;
-    }
-
-    public void setIdArquivamentoAdocao(long idArquivamentoAdocao) {
-        this.idArquivamentoAdocao = idArquivamentoAdocao;
-    }
-
     private String nome_completo;
 
     public String getNome_completo() {
