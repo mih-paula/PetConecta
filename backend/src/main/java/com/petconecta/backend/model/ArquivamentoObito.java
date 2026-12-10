@@ -13,15 +13,10 @@ public class ArquivamentoObito  extends Arquivamento{
 
     //atributos com getters e setters
 
-    private long id;
+    private long id_arquivamento_obito;
 
-    @Override
-    public long getId() { // vou ter que resolver isso também
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
+    public long getId_arquivamento_obito() {
+        return id_arquivamento_obito;
     }
 
     private String CausaMorte;
@@ -45,5 +40,8 @@ public class ArquivamentoObito  extends Arquivamento{
         this.dataObito = dataObito;
     }
 
+    public ArquivamentoObito (){
+        setTipo(false);
+    }
 
 }

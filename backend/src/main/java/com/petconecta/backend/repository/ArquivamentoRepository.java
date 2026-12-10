@@ -1,4 +1,7 @@
-package backend.src.main.java.com.petconecta.backend.repository;
+package com.petconecta.backend.repository;
 
-public class ArquivamentoRepository {
+import com.petconecta.backend.model.Arquivamento;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ArquivamentoRepository extends JpaRepository<Arquivamento, Long>{
 }

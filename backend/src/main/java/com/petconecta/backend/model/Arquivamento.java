@@ -20,11 +20,6 @@ public abstract class Arquivamento {
     public Long getId_arquivamento() {
         return id_arquivamento;
     }
-
-    public void setId_arquivamento(Long id_arquivamento) {
-        this.id_arquivamento = id_arquivamento;
-    }
-
     private LocalDate dataArquivamento;
 
     public LocalDate getDataArquivamento() {
@@ -63,9 +58,6 @@ public abstract class Arquivamento {
         return idAnimal;
     }
 
-    public void setIdAnimal(long idAnimal) {
-        this.idAnimal = idAnimal;
-    }
 }
 
 

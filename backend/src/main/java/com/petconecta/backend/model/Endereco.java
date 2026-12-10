@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Table (name = "endereco")
 @Entity
-public class Endereço {
+public class Endereco {
 
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
@@ -13,10 +13,6 @@ public class Endereço {
 
     public long getId_endereco() {
         return id_endereco;
-    }
-
-    public void setId_endereco(long id_endereco) {
-        this.id_endereco = id_endereco;
     }
 
     private String uf;
@@ -39,8 +35,6 @@ public class Endereço {
         this.cidade = cidade;
     }
 
-
-
     private String bairro;
     public String getBairro() {
         return bairro;
@@ -60,13 +54,13 @@ public class Endereço {
         this.rua = rua;
     }
 
-    private int numCasa;
+    private int num_casa;
 
-    public int getNumCasa() {
-        return numCasa;
+    public int getNum_casa() {
+        return num_casa;
     }
 
-    public void setNumCasa(int numCasa) {
-        this.numCasa = numCasa;
+    public void setNum_casa(int num_casa) {
+        this.num_casa = num_casa;
     }
 }

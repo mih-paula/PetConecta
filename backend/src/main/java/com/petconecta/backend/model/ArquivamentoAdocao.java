@@ -7,7 +7,7 @@ import java.time.LocalDate;
 
 @Table (name = "arquivamento_adocao") //mapeamento indicando a tabela
 @Entity
-
+@PrimaryKeyJoinColumn(name = "id_arquivamento")
 public class ArquivamentoAdocao extends Arquivamento{
 
     //Atributos com setters e getters
@@ -16,10 +16,6 @@ public class ArquivamentoAdocao extends Arquivamento{
 
     public long getId_arquivamento_adocao() {
         return id_arquivamento_adocao;
-    }
-
-    public void setId_arquivamento_adocao(long id_arquivamento_adocao) {
-        this.id_arquivamento_adocao = id_arquivamento_adocao;
     }
 
     private LocalDate dataAdocao;
@@ -31,7 +27,6 @@ public class ArquivamentoAdocao extends Arquivamento{
         this.dataAdocao = dataAdocao;
     }
 
-
     @Column
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -42,8 +37,8 @@ public class ArquivamentoAdocao extends Arquivamento{
         return idAdotante;
     }
 
-    public void setIdAdotante(Adotante idAdotante) {
-        this.idAdotante = idAdotante;
+    public ArquivamentoAdocao(){
+        setTipo(true);
     }
 
 }
