@@ -1,4 +1,49 @@
-package backend.src.main.java.com.petconecta.backend.model;
+package com.petconecta.backend.model;
 
-public class ArquivamentoObito {
+import jakarta.persistence.*;
+
+import java.time.LocalDate;
+
+@Table (name = "arquivamento_obito")
+@Entity
+public class ArquivamentoObito  extends Arquivamento{
+
+    @Id
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+
+    //atributos com getters e setters
+
+    private long id;
+
+    @Override
+    public long getId() { // vou ter que resolver isso também
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    private String CausaMorte;
+
+    public String getCausaMorte() {
+        return CausaMorte;
+    }
+
+    public void setCausaMorte(String causaMorte) {
+        CausaMorte = causaMorte;
+    }
+
+
+    private LocalDate dataObito;
+
+    public LocalDate getDataObito() {
+        return dataObito;
+    }
+
+    public void setDataObito(LocalDate dataObito) {
+        this.dataObito = dataObito;
+    }
+
+
 }
