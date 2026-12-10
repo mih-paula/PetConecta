@@ -9,9 +9,9 @@ import jakarta.persistence.Id;
 
 @Entity
 
-@Id
-@GeneratedValue(strategy = GenerationType.IDENTITY)
 public class Ong {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String nome;
     private String cnpj;

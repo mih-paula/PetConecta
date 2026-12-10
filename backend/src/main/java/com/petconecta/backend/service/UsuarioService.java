@@ -29,7 +29,7 @@ public List<Animal> filtrarAnimais(Usuario usuario) {
     if (usuario == null) {
         throw new IllegalArgumentException("Usuário inválido para realizar o filtro.");
     }
-    return animalRepository.findByUsuario(usuario);
+    return animalRepository.findByAdicionadoPorId(Long.valueOf(usuario.getId()));
 }
 
 public void atualizarAnimal(Usuario usuario) {

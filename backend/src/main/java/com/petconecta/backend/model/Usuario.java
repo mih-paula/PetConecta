@@ -33,7 +33,7 @@ public Usuario(long id, String nomeCompleto, String telefone, String email, Stri
      this.dataCriacao = new Date();
 }
 
-public int getId() {
+public Long getId() {
     return id;
 }
 public void setId(int id) {
