@@ -11,33 +11,35 @@ public class Usuario {
 
 @Id
 @GeneratedValue(strategy = GenerationType.IDENTITY)
-protected long id;
-protected String nomeCompleto;
-protected String telefone;
-protected String email;
-protected String senha;
-protected Boolean ativo;
-protected Date dataCriacao;
+    private long idUsuario;
+    private String nomeCompleto;
+    private String telefone;
+    private String email;
+    private String senhaHash;
+    private String trocarSenha;
+    private Boolean ativo;
+    private Date dataCriacao;
 
 public Usuario() {
     this.dataCriacao = new Date();
     }
 
-public Usuario(long id, String nomeCompleto, String telefone, String email, String senha, Boolean ativo) {
-     this.id = id;
+public Usuario(long idUsuario, String nomeCompleto, String telefone, String email, String senhaHash, String trocarSenha,  Boolean ativo) {
+     this.idUsuario = idUsuario;
      this.nomeCompleto = nomeCompleto;
      this.telefone = telefone;
      this.email = email;
-     this.senha = senha;
+     this.senhaHash = senhaHash;
+     this.trocarSenha = trocarSenha;
      this.ativo = ativo;
      this.dataCriacao = new Date();
 }
 
-public Long getId() {
-    return id;
+public Long getIdUsuario() {
+    return idUsuario;
 }
-public void setId(int id) {
-    this.id = id;
+public void setIdUsuario(long idUsuario) {
+    this.idUsuario = idUsuario;
 }
 
 
@@ -66,10 +68,17 @@ public void setEmail(String email) {
 
 
 public String getSenha() {
-    return senha;
+    return senhaHash;
 }
 public void setSenha(String senha) {
-    this.senha = senha;
+    this.senhaHash = senha;
+}
+
+public String getTrocarSenha() {
+    return trocarSenha;
+}
+public void setTrocarSenha(String trocarSenha) {
+    this.trocarSenha = trocarSenha;
 }
 
 

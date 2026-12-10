@@ -14,7 +14,7 @@ import java.util.Date;
 public class Prescricao {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private long idPrescricao;
     private String medicamento;
     private String frequencia;
     private Date dataInicio;
@@ -23,11 +23,11 @@ public class Prescricao {
     public Prescricao() {
     }
 
-    public long getId() {
-        return id;
+    public long getIdPrescricao() {
+        return idPrescricao;
     }
-    public void setId(long id) {
-        this.id = id;
+    public void setIdPrescricao(long id) {
+        this.idPrescricao = idPrescricao;
     }
 
     public String getMedicamento() {
