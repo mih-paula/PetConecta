@@ -32,4 +32,61 @@ public class Animal {
     private Usuario editadoPor;
     private Instant ultimaEdicao;
 
+    // Getters e Setters
+
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public String getRacaEspecie() {
+        return racaEspecie;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public int getIdade() {
+        return idade;
+    }
+
+    public float getPeso() {
+        return peso;
+    }
+
+    public boolean isSexo() {
+        return sexo;
+    }
+
+    public boolean isDisponivelAdocao() {
+        return disponivelAdocao;
+    }
+
+    public LocalDate getDataChegada() {
+        return dataChegada;
+    }
+
+    public boolean isStatusArquivamento() {
+        return statusArquivamento;
+    }
+
+    public Usuario getAdicionadoPor() {
+        return adicionadoPor;
+    }
+
+    public Usuario getEditadoPor() {
+        return editadoPor;
+    }
+
+    public Instant getUltimaEdicao() {
+        return ultimaEdicao;
+    }
+
+
+
 }
