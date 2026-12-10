@@ -1,0 +1,27 @@
+package com.petconecta.backend.repository;
+import com.petconecta.backend.model.Animal;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface AnimalRepository extends JpaRepository<Animal, Long> {
+    // Listar os animais ativos (arquivamento = false)
+    List<Animal> findByStatusArquivamentoFalse();
+    Page<Animal> findByStatusArquivamentoFalse(Pageable pageable);
+
+    // Animais disponíveis pra adoção (disponivelAdocao= true e StatusArquivamento = false)
+    Page<Animal> findByDisponivelAdocaoTrueAndStatusArquivamentoFalse(Pageable pageable);
+
+    // Filtrar por tipo (cachorro, gato) ignorando case
+    Page<Animal> findByTipoIgnoreCaseAndStatusArquivamentoFalse(String tipo, Pageable pageable);
+
+    // Encontrar por nome ignorando case
+    List<Animal> findByNomeContainingIgnoreCaseAndStatusArquivamentoFalse(String nome);
+
+    // Listar todos os animais adicionados por um usuário específico
+    List<Animal> findByAdicionadoPorId(Long usuarioId);
+}
