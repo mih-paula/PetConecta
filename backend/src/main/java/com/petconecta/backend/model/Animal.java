@@ -31,4 +31,5 @@ public class Animal {
     @JoinColumn(name = "editado_por_id")
     private Usuario editadoPor;
     private Instant ultimaEdicao;
+
 }
