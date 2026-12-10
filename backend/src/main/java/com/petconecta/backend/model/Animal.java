@@ -1,9 +1,5 @@
 package com.petconecta.backend.model;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
+import jakarta.persistence.*;
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -14,26 +10,20 @@ public class Animal {
     // Informações Gerais
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
-    String tipo;
-    String racaEspecie;
-    String nome;
-    int idade;
-    float peso;
-    boolean sexo; // 0=macho 1=fêmea
-    boolean disponivelAdocao;
-    LocalDate dataChegada;
+    private Long id;
+    private String tipo;
+    private String racaEspecie;
+    private String nome;
+    private int idade;
+    private float peso;
+    private boolean sexo; // 0=macho 1=fêmea
+    private boolean disponivelAdocao;
+    private LocalDate dataChegada;
 
     // Funcionamento interno
     boolean statusArquivamento;
-
     // Usuario adicionadoPor;
-    // Usuario editadoPor; vai ficar comentado pois nao estudei como fazer associais ainda kkkkk
-    Instant ultimaEdicao;
+    // Usuario editadoPor; vai ficar comentado, pois nao estudei como fazer associais ainda kkkkk
+    private Instant ultimaEdicao;
 
-
-
-
-
-    // ID, Nome, Idade, Tipo, Raça/Espécie, peso, sexo, status de arquivamento, Disponível para adoção, Data chegada, Adicionado por, Editado por, Última Edição
 }
