@@ -4,29 +4,43 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-
-import java.util.Date;
+import java.time.LocalDate;
+import jakarta.persistence.Table;
 
 
 @Entity
+@Table (name = "prescricao")
 
 
 public class Prescricao {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long idPrescricao;
+    private Long idPrescricao;
+
     private String medicamento;
     private String frequencia;
-    private Date dataInicio;
-    private Date dataFim;
+    private LocalDate dataInicio;
+    private LocalDate dataFim;
 
+
+    //construtor vazio
     public Prescricao() {
     }
 
+    //construtor com os atributos inicializados
+    public Prescricao( String medicamento, String frequencia, LocalDate dataInicio, LocalDate dataFim) {
+        this.medicamento = medicamento;
+        this.frequencia = frequencia;
+        this.dataInicio = dataInicio;
+        this.dataFim = dataFim;
+    }
+
+
+    //encapsulamento
     public long getIdPrescricao() {
         return idPrescricao;
     }
-    public void setIdPrescricao(long id) {
+    public void setIdPrescricao(long idPrescricao) {
         this.idPrescricao = idPrescricao;
     }
 
@@ -44,16 +58,16 @@ public class Prescricao {
         this.frequencia = frequencia;
     }
 
-    public Date getDataInicio() {
+    public LocalDate getDataInicio() {
         return dataInicio;
     }
-    public void setDataInicio(Date dataInicio) {
+    public void setDataInicio(LocalDate dataInicio) {
         this.dataInicio = dataInicio;
     }
-    public Date getDataFim() {
+    public LocalDate getDataFim() {
         return dataFim;
     }
-    public void setDataFim(Date dataFim) {
+    public void setDataFim(LocalDate dataFim) {
         this.dataFim = dataFim;
     }
 

@@ -1,37 +1,68 @@
 package com.petconecta.backend.model;
 
-import java.sql.Date;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 
 @Entity
-@OneToOne Endereco;
-@OneToMany Usuario;
+@Table (name = "ong") //indicando a tabela no bd
+
 public class Ong {
+
+    //atributo idOng sendo chave primária
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long idOng;
+
     private String nome;
     private String cnpj;
     private String email;
     private String telefone;
-    private Date dataCadastro;
+    private LocalDateTime dataCadastro;
 
+
+
+    //relacionamento: ong 1 localiza-se 1 endereco
+    @OneToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "id_endereco", nullable = false, unique = true)
+    private Endereco endereco;
+
+
+    //relacionamento: ong 1 possui 0..* usuario
+    @OneToMany(mappedBy = "ong", fetch = FetchType.LAZY)
+    private List<Usuario> usuarios = new ArrayList<>();
+
+
+
+    //um construtor vazio para seguir a jpa
     public Ong() {
 
-    }
-    public Ong(long idOng, String nome, String cnpj, String email, String telefone,  Date dataCadastro) {
+}
+    //construtor inicializando os atributos
+    public Ong(long idOng, String nome, String cnpj, String email, String telefone, LocalDateTime dataCadastro) {
         this.idOng = idOng;
         this.nome = nome;
         this.cnpj = cnpj;
         this.email = email;
         this.telefone = telefone;
-        this.dataCadastro = dataCadastro;
-    }
+        this.dataCadastro = LocalDateTime.now();
+}
 
 
-
+//encapsulamento com getters e setters
     public long getIdOng() {
         return idOng;
     }
@@ -67,10 +98,23 @@ public class Ong {
         this.telefone = telefone;
     }
 
-    public Date getDataCadastro() {
+    public LocalDateTime getDataCadastro() {
         return dataCadastro;
     }
-    public void setDataCadastro(Date dataCadastro) {
+
+    public void setDataCadastro(LocalDateTime dataCadastro) {
         this.dataCadastro = dataCadastro;
     }
+
+    public Endereco getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
+    }
+
+
+
+
 }
