@@ -12,6 +12,14 @@ rua VARCHAR(150) NOT NULL,
 numero_casa INT
 );  
 
+CREATE TABLE adotante(
+id_adotante INT PRIMARY KEY AUTO_INCREMENT, 
+nome_completo VARCHAR(100) NOT NULL, 
+telefone VARCHAR(20) NOT NULL, 
+id_endereco INT NOT NULL UNIQUE, FOREIGN KEY (id_endereco) REFERENCES endereco (id_endereco)
+); 
+
+
 CREATE TABLE ong(
 id_ong INT PRIMARY KEY AUTO_INCREMENT,
 nome VARCHAR(150) NOT NULL,
@@ -105,7 +113,8 @@ id_animal INT NOT NULL UNIQUE, FOREIGN KEY (id_animal) REFERENCES animal(id_anim
 
 CREATE TABLE arquivamento_adocao(
 id_arquivamento INT PRIMARY KEY, FOREIGN KEY (id_arquivamento) REFERENCES arquivamento(id_arquivamento),
-data_adocao DATE NOT NULL
+data_adocao DATE NOT NULL,
+id_adotante INT NOT NULL , FOREIGN KEY(id_adotante) REFERENCES adotante(id_adotante)
 );
 
 
@@ -114,14 +123,6 @@ id_arquivamento INT PRIMARY KEY, FOREIGN KEY (id_arquivamento) REFERENCES arquiv
 causa_morte VARCHAR(255) NOT NULL,
 data_obito DATE NOT NULL
 );
-
-CREATE TABLE adotante(
-id_adotante INT PRIMARY KEY AUTO_INCREMENT, 
-id_arquivamento_adocao INT NOT NULL UNIQUE, FOREIGN KEY (id_arquivamento_adocao) REFERENCES arquivamento_adocao(id_arquivamento),
-nome_completo VARCHAR(100) NOT NULL, 
-telefone VARCHAR(20) NOT NULL, 
-id_endereco INT NOT NULL UNIQUE, FOREIGN KEY (id_endereco) REFERENCES endereco (id_endereco)
-); 
 
 INSERT INTO endereco (id_endereco, uf, cidade, bairro, rua, numero_casa) VALUES
 (1, 'PA', 'Marabá', 'Nova Marabá', 'Folha 31', 100),
