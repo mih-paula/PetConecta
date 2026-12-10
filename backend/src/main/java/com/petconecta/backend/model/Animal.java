@@ -21,9 +21,14 @@ public class Animal {
     private LocalDate dataChegada;
 
     // Funcionamento interno
-    boolean statusArquivamento;
-    // Usuario adicionadoPor;
-    // Usuario editadoPor; vai ficar comentado, pois nao estudei como fazer associais ainda kkkkk
-    private Instant ultimaEdicao;
+    private boolean statusArquivamento;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name="adicionado_por_id", nullable=false, updatable = false)
+    private Usuario adicionadoPor;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "editado_por_id")
+    private Usuario editadoPor;
+    private Instant ultimaEdicao;
 }
