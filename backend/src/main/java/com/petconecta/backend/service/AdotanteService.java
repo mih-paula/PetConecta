@@ -66,7 +66,7 @@ public class AdotanteService {
         endereco.setCidade(request.cidade().trim());
         endereco.setBairro(request.bairro().trim());
         endereco.setRua(request.rua().trim());
-        endereco.setNumCasa(request.numeroCasa());
+        endereco.setNumCasa(request.numCasa());
     }
 }
 
