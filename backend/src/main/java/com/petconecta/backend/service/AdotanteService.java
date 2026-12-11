@@ -57,16 +57,25 @@ public class AdotanteService {
                 .orElseThrow(() -> new EntityNotFoundException("Adotante não encontrado: " + id));
     }
 
-    private void copiarDados(AdotanteRequest request, Adotante adotante){
+    // null or blank -> null, otherwise trimmed
+    private String limpar(String valor) {
+        return (valor == null || valor.isBlank()) ? null : valor.trim();
+    }
+
+    private void copiarDados(AdotanteRequest request, Adotante adotante) {
         adotante.setNome_completo(request.nomeCompleto().trim());
         adotante.setTelefone(request.telefone().trim());
 
         Endereco endereco = adotante.getEndereco();
-        endereco.setUf(request.uf().trim().toUpperCase());
-        endereco.setCidade(request.cidade().trim());
-        endereco.setBairro(request.bairro().trim());
-        endereco.setRua(request.rua().trim());
-        endereco.setNumCasa(request.numCasa());
+        if (endereco != null) {
+            String uf = limpar(request.uf());
+            endereco.setUf(uf == null ? null : uf.toUpperCase());
+            endereco.setCidade(limpar(request.cidade()));
+            endereco.setBairro(limpar(request.bairro()));
+            endereco.setRua(limpar(request.rua()));
+            endereco.setNumCasa(request.numCasa());
+        }
     }
 }
+
 
