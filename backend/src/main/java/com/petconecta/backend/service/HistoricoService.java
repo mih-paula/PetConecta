@@ -109,16 +109,6 @@ public class HistoricoService {
                 .orElseThrow(() -> new IllegalArgumentException("Animal não encontrado: " + idAnimal));
     }
 
-    private Prontuario buscarProntuario(Long idProntuario) {
-        return prontuarioRepository.findById(idProntuario)
-                .orElseThrow(() -> new IllegalArgumentException("Prontuário não encontrado: " + idProntuario));
-    }
-
-    private Usuario buscarResponsavel(Long idResponsavel) {
-        return usuarioRepository.findById(idResponsavel)
-                .orElseThrow(() -> new IllegalArgumentException("Responsável não encontrado: " + idResponsavel));
-    }
-
     private HistoricoResponse toResponse(Historico historico) {
         HistoricoResponse dto = new HistoricoResponse();
         dto.setIdHistorico(historico.getIdHistorico());

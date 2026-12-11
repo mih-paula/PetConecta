@@ -25,36 +25,38 @@ public class HistoricoController {
         this.historicoService = historicoService;
     }
 
-    // GET /api/historicos/tipos  -> ["VACINA", "CONSULTA", ...]
+    // ---- enum values for the front-end dropdown ----
     @GetMapping("/tipos")
     public TipoHistorico[] tipos() {
         return TipoHistorico.values();
     }
 
-    // GET /api/historicos/animal/5
+    // ---- collection sub-resource: history of one animal ----
     @GetMapping("/animal/{idAnimal}")
     public List<HistoricoResponse> listar(@PathVariable Long idAnimal) {
         return historicoService.listarPorAnimal(idAnimal);
     }
 
-    // GET /api/historicos/12  (the front-end uses it to prefill the edit form)
-    @GetMapping("/{id}")
-    public HistoricoResponse buscarPorId(@PathVariable Long id) {
-        return historicoService.buscarPorId(id);
-    }
-
-    // POST /api/historicos/animal/5
-    @PostMapping("/animal/{idAnimal}/registrar")
+    // ---- create under the animal ----
+    @PostMapping("/animal/{idAnimal}")
     public ResponseEntity<HistoricoResponse> cadastrar(
             @PathVariable Long idAnimal,
             @Valid @RequestBody HistoricoRequest dto,
             @AuthenticationPrincipal UsuarioDetails usuario) {
-        dto.setIdAnimal(idAnimal);                                   // the URL wins over the body
+        dto.setIdAnimal(idAnimal);
         HistoricoResponse criado = historicoService.registrar(dto, usuario.getId());
 
         URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
-                .path("/historicos/{id}").buildAndExpand(criado.getIdHistorico()).toUri();
+                .path("/historicos/{id}")
+                .buildAndExpand(criado.getIdHistorico())
+                .toUri();
         return ResponseEntity.created(location).body(criado);
+    }
+
+    // ---- single history record ----
+    @GetMapping("/{id}")
+    public HistoricoResponse buscarPorId(@PathVariable Long id) {
+        return historicoService.buscarPorId(id);
     }
 
     @PutMapping("/{id}")
