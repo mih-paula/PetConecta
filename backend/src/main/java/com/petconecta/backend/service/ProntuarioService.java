@@ -45,7 +45,7 @@ public class ProntuarioService {
         Animal animal = animalRepository.findById(idAnimal)
                 .orElseThrow(() -> new IllegalArgumentException("Animal não encontrado: " + idAnimal));
 
-        Prontuario prontuario = prontuarioRepository.findByAnimal_IdAnimal(idAnimal)
+        Prontuario prontuario = prontuarioRepository.findByAnimal(animalRepository.findById(idAnimal).get().getId())
                 .orElseGet(() -> {
                     Prontuario novo = new Prontuario();
                     novo.setAnimal(animal);
@@ -65,7 +65,7 @@ public class ProntuarioService {
         if (idAnimal == null) {
             throw new IllegalArgumentException("O animal é obrigatório.");
         }
-        return prontuarioRepository.findByAnimal_IdAnimal(idAnimal).map(this::toResponseDTO);
+        return prontuarioRepository.findByAnimal(animalRepository.findById(idAnimal).get().getId()).map(this::toResponseDTO);
     }
 
     @Transactional(readOnly = true)

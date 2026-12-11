@@ -10,6 +10,7 @@ import com.petconecta.backend.repository.AnimalRepository;
 import com.petconecta.backend.repository.HistoricoRepository;
 import com.petconecta.backend.repository.ProntuarioRepository;
 import com.petconecta.backend.repository.UsuarioRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,7 +41,7 @@ public class HistoricoService {
         if (idAnimal == null) {
             throw new IllegalArgumentException("O animal é obrigatório para listar o histórico.");
         }
-        return historicoRepository.findByAnimal_IdAnimalOrderByDataDesc(idAnimal)
+        return historicoRepository.findByAnimal(animalRepository.findById(idAnimal))
                 .stream()
                 .map(this::toResponse)
                 .toList();
@@ -52,12 +53,16 @@ public class HistoricoService {
     }
 
 
-    // Registra um novo histórico (CONSULTA, EXAME, ACIDENTE, ATUALIZACAO_SAUDE, ADOCAO ou OBITO).
+    // Registra um novo histórico (CONSULTA, EXAME, ACIDENTE, ATUALIZACAO_SAUDE).
     @Transactional
-    public HistoricoResponse registrar(HistoricoRequest dto) {
-        Historico historico = new Historico();
-        preencher(historico, dto);
-        return toResponse(historicoRepository.save(historico));
+    public HistoricoResponse registrar(HistoricoRequest dto, Long usuarioId) {
+        Animal animal = animalRepository.findById(dto.getIdAnimal())
+                .orElseThrow(() -> new EntityNotFoundException("Animal não encontrado: " + dto.getIdAnimal()));
+        Usuario usuario = usuarioRepository.findById(usuarioId)
+                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado: " + usuarioId));
+
+        Historico h = new Historico(dto.getTipo(), dto.getDescricao(), dto.getData(), animal, usuario);
+        return HistoricoResponse.from(historicoRepository.save(h));
     }
 
     @Transactional
@@ -97,23 +102,11 @@ public class HistoricoService {
         historico.setDescricao(dto.getDescricao());
         historico.setData(dto.getData() != null ? dto.getData() : LocalDate.now());
         historico.setAnimal(buscarAnimal(dto.getIdAnimal()));
-        historico.setProntuario(dto.getIdProntuario() != null ? buscarProntuario(dto.getIdProntuario()) : null);
-        historico.setResponsavel(dto.getIdResponsavel() != null ? buscarResponsavel(dto.getIdResponsavel()) : null);
     }
 
     private Animal buscarAnimal(Long idAnimal) {
         return animalRepository.findById(idAnimal)
                 .orElseThrow(() -> new IllegalArgumentException("Animal não encontrado: " + idAnimal));
-    }
-
-    private Prontuario buscarProntuario(Long idProntuario) {
-        return prontuarioRepository.findById(idProntuario)
-                .orElseThrow(() -> new IllegalArgumentException("Prontuário não encontrado: " + idProntuario));
-    }
-
-    private Usuario buscarResponsavel(Long idResponsavel) {
-        return usuarioRepository.findById(idResponsavel)
-                .orElseThrow(() -> new IllegalArgumentException("Responsável não encontrado: " + idResponsavel));
     }
 
     private HistoricoResponse toResponse(Historico historico) {
@@ -126,13 +119,6 @@ public class HistoricoService {
         if (historico.getAnimal() != null) {
             dto.setIdAnimal(historico.getAnimal().getId());
             dto.setNomeAnimal(historico.getAnimal().getNome());
-        }
-        if (historico.getProntuario() != null) {
-            dto.setIdProntuario(historico.getProntuario().getIdProntuario());
-        }
-        if (historico.getResponsavel() != null) {
-            dto.setIdResponsavel(historico.getResponsavel().getId());
-            dto.setNomeResponsavel(historico.getResponsavel().getNome());
         }
         return dto;
     }

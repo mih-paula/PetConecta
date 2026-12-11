@@ -3,10 +3,10 @@ package com.petconecta.backend.model;
 
 import jakarta.persistence.*;
 
-@Table(name = "adotante")
-@Entity
-public class Adotante {
 
+@Entity
+@Table(name = "adotante")
+public class Adotante {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
