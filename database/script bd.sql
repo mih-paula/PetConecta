@@ -20,19 +20,8 @@ id_endereco INT NOT NULL UNIQUE, FOREIGN KEY (id_endereco) REFERENCES endereco (
 ); 
 
 
-CREATE TABLE ong(
-id_ong INT PRIMARY KEY AUTO_INCREMENT,
-nome VARCHAR(150) NOT NULL,
-cnpj  VARCHAR(18) UNIQUE NULL,
-email VARCHAR(150),
-telefone VARCHAR(20),
-data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
-id_endereco INT NOT NULL UNIQUE, FOREIGN KEY (id_endereco) REFERENCES endereco (id_endereco)
-);
-
 CREATE TABLE usuario(
 id_usuario INT PRIMARY KEY AUTO_INCREMENT,
-id_ong INT NOT NULL, FOREIGN KEY (id_ong) REFERENCES ong(id_ong),
 perfil ENUM('VOLUNTARIO','COORDENADOR') NOT NULL DEFAULT 'VOLUNTARIO',
 nome_completo VARCHAR(150) NOT NULL,
 telefone VARCHAR(20) NOT NULL,
@@ -46,7 +35,6 @@ data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP
 
 CREATE TABLE animal(
 id_animal  INT PRIMARY KEY AUTO_INCREMENT,
-id_ong  INT NOT NULL, FOREIGN KEY (id_ong) REFERENCES ong(id_ong),
 nome VARCHAR(100),
 tipo ENUM('AVE','FELINO','CANINO') NOT NULL,
 especie_raca VARCHAR(100) NOT NULL,       
@@ -93,14 +81,6 @@ nome_doenca VARCHAR(100) NOT NULL,
 situacao_doenca ENUM('GRAVE', 'MODERADO')
 );
 
-CREATE TABLE prescricao(
-id_prescricao INT PRIMARY KEY AUTO_INCREMENT,
-id_prontuario INT NOT NULL, FOREIGN KEY (id_prontuario) REFERENCES prontuario(id_prontuario),
-medicamento VARCHAR(100) NOT NULL, 
-frequencia VARCHAR(100) NOT NULL, 
-data_inicio DATE, 
-data_final DATE
-);
 
 
 CREATE TABLE arquivamento(
@@ -130,16 +110,12 @@ INSERT INTO endereco (id_endereco, uf, cidade, bairro, rua, numero_casa) VALUES
 
 SELECT * FROM endereco;
 
-INSERT INTO ong (id_ong, id_endereco, nome, cnpj, email, telefone) VALUES
-(1, 1, 'Pet Conecta', '12.345.678/0001-90', 'contato@petconecta.org', '(94) 3300-0000'); 
-
-SELECT * FROM ong;
 
 
-INSERT INTO usuario (id_usuario, id_ong, perfil, nome_completo, telefone, email, senha_hash, trocar_senha) VALUES
-(1, 1, 'COORDENADOR', 'Marcela', '(94) 90000-0001', 'marcela@ong.org', '$2b$10$bM7EK9yXolThqyemcCdv9eMTq1pwOR148I7/wo8BloypFmrrAVDre', FALSE),
-(2, 1, 'VOLUNTARIO',  'Emile',      '(94) 90000-0002', 'emile@ong.org',  '$2b$10$bM7EK9yXolThqyemcCdv9eMTq1pwOR148I7/wo8BloypFmrrAVDre', FALSE),
-(3, 1, 'VOLUNTARIO',  'Erika',      '(94) 90000-0003', 'erika@ong.org',  '$2b$10$bM7EK9yXolThqyemcCdv9eMTq1pwOR148I7/wo8BloypFmrrAVDre', FALSE);
+INSERT INTO usuario (id_usuario, perfil, nome_completo, telefone, email, senha_hash, trocar_senha) VALUES
+(1, 'COORDENADOR', 'Marcela', '(94) 90000-0001', 'marcela@ong.org', '$2b$10$bM7EK9yXolThqyemcCdv9eMTq1pwOR148I7/wo8BloypFmrrAVDre', FALSE),
+(2, 'VOLUNTARIO',  'Emile',      '(94) 90000-0002', 'emile@ong.org',  '$2b$10$bM7EK9yXolThqyemcCdv9eMTq1pwOR148I7/wo8BloypFmrrAVDre', FALSE),
+(3, 'VOLUNTARIO',  'Erika',      '(94) 90000-0003', 'erika@ong.org',  '$2b$10$bM7EK9yXolThqyemcCdv9eMTq1pwOR148I7/wo8BloypFmrrAVDre', FALSE);
 
 SELECT * FROM usuario;
 

@@ -8,12 +8,15 @@ import com.petconecta.backend.model.Prontuario;
 import com.petconecta.backend.model.Usuario;
 import com.petconecta.backend.repository.AnimalRepository;
 import com.petconecta.backend.repository.HistoricoRepository;
+import com.petconecta.backend.repository.ProntuarioRepository;
 import com.petconecta.backend.repository.UsuarioRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Service
 public class HistoricoService {
 
     private final HistoricoRepository historicoRepository;
@@ -121,15 +124,15 @@ public class HistoricoService {
         dto.setData(historico.getData());
 
         if (historico.getAnimal() != null) {
-            dto.setIdAnimal(historico.getAnimal().getIdAnimal());
+            dto.setIdAnimal(historico.getAnimal().getId());
             dto.setNomeAnimal(historico.getAnimal().getNome());
         }
         if (historico.getProntuario() != null) {
             dto.setIdProntuario(historico.getProntuario().getIdProntuario());
         }
         if (historico.getResponsavel() != null) {
-            dto.setIdResponsavel(historico.getResponsavel().getIdUsuario());
-            dto.setNomeResponsavel(historico.getResponsavel().getNomeCompleto());
+            dto.setIdResponsavel(historico.getResponsavel().getId());
+            dto.setNomeResponsavel(historico.getResponsavel().getNome());
         }
         return dto;
     }

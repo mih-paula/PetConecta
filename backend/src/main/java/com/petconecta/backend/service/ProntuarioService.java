@@ -3,10 +3,13 @@ package com.petconecta.backend.service;
 
 import com.petconecta.backend.dto.ProntuarioRequest;
 import com.petconecta.backend.dto.ProntuarioResponse;
+import com.petconecta.backend.dto.VacinaRequest;
+import com.petconecta.backend.dto.VacinaResponse;
 import com.petconecta.backend.model.*;
 import com.petconecta.backend.repository.AnimalRepository;
 import com.petconecta.backend.repository.ProntuarioRepository;
-import jakarta.transaction.Transactional;
+import com.petconecta.backend.repository.VacinaRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -62,12 +65,12 @@ public class ProntuarioService {
         if (idAnimal == null) {
             throw new IllegalArgumentException("O animal é obrigatório.");
         }
-        return prontuarioRepository.findByAnimal_IdAnimal(idAnimal).map(this::toResponse);
+        return prontuarioRepository.findByAnimal_IdAnimal(idAnimal).map(this::toResponseDTO);
     }
 
     @Transactional(readOnly = true)
     public ProntuarioResponse buscarPorId(Long idProntuario) {
-        return toResponse(buscarEntidade(idProntuario));
+        return toResponseDTO(buscarEntidade(idProntuario));
     }
 
     @Transactional(readOnly = true)
@@ -94,7 +97,7 @@ public class ProntuarioService {
         vacina.setNomeVacina(dto.getNomeVacina().trim());
         vacina.setDataVacina(dto.getDataVacina() != null ? dto.getDataVacina() : LocalDate.now());
 
-        return toResponseDTO(vacinaRepository.save(vacina));
+        return toResponse(vacinaRepository.save(vacina));
     }
 
     @Transactional
@@ -123,7 +126,7 @@ public class ProntuarioService {
         dto.setSituacaoCastrado(prontuario.getSituacaoCastrado());
 
         if (prontuario.getAnimal() != null) {
-            dto.setIdAnimal(prontuario.getAnimal().getIdAnimal());
+            dto.setIdAnimal(prontuario.getAnimal().getId());
             dto.setNomeAnimal(prontuario.getAnimal().getNome());
         }
         if (prontuario.getIdProntuario() != null) {

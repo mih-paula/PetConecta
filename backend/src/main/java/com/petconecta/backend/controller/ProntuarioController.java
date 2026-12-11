@@ -1,6 +1,6 @@
 package com.petconecta.backend.controller;
 
-import ch.qos.logback.core.model.Model;
+import org.springframework.ui.Model;
 import com.petconecta.backend.dto.ProntuarioRequest;
 import com.petconecta.backend.dto.ProntuarioResponse;
 import com.petconecta.backend.dto.VacinaRequest;
