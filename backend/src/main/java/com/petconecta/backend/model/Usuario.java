@@ -75,6 +75,7 @@ public class Usuario {
     }
 
 
+    @Column(nullable = false)
     public Boolean getAtivo() {
         return ativo;
     }
