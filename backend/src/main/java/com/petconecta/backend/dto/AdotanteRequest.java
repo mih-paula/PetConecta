@@ -11,6 +11,6 @@ public record AdotanteRequest (
     @NotBlank @Size(max = 100) String cidade,
     @NotBlank @Size(max = 100) String bairro,
     @NotBlank @Size(max = 150) String rua,
-    @PositiveOrZero Long numeroCasa // se for 0 = sem numero
+    @PositiveOrZero Long numCasa // se for 0 = sem numero
 
 ) {}
