@@ -6,26 +6,20 @@ import java.time.LocalDate;
 
 @Table (name = "arquivamento_obito")
 @Entity
+@PrimaryKeyJoinColumn(name = "id_arquivamento")
 public class ArquivamentoObito  extends Arquivamento{
 
     //atributos com getters e setters
 
-    private long id_arquivamento_obito;
-
-    public long getId_arquivamento_obito() {
-        return id_arquivamento_obito;
-    }
-
-    private String CausaMorte;
+    private String causaMorte;
 
     public String getCausaMorte() {
-        return CausaMorte;
+        return causaMorte;
     }
 
     public void setCausaMorte(String causaMorte) {
-        CausaMorte = causaMorte;
+        this.causaMorte = causaMorte;
     }
-
 
     private LocalDate dataObito;
 

@@ -11,15 +11,15 @@ public abstract class Arquivamento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
-//atributos com getters e setters
-
     @Column(name = "id_arquivamento", nullable = false)
     private Long id_arquivamento;
+
+//atributos com getters e setters
 
     public Long getId_arquivamento() {
         return id_arquivamento;
     }
+
     private LocalDate dataArquivamento;
 
     public LocalDate getDataArquivamento() {
@@ -30,7 +30,7 @@ public abstract class Arquivamento {
         this.dataArquivamento = dataArquivamento;
     }
 
-    boolean tipo;
+    private boolean tipo;
 
     public boolean isTipo() {
         return tipo;
@@ -52,12 +52,18 @@ public abstract class Arquivamento {
         this.arquivadoPor = arquivadoPor;
     }
 
-    private long idAnimal;
+    @OneToOne(fetch = FetchType.LAZY, optional = false) // um animal só pode ter um arquivamento
+    @JoinColumn(name = "id_animal", nullable = false, unique = true)
+    private Animal animal;
 
-    public long getIdAnimal() {
-        return idAnimal;
+    public Animal getAnimal(){
+        return animal;
+
     }
 
+    public void setAnimal(Animal animal){
+        this.animal = animal;
+    }
 }
 
 
