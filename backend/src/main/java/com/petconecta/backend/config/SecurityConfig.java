@@ -26,7 +26,6 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/registro").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/error").permitAll()   // TEMPORARY: to see real error messages
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults());           // TEMPORARY, replaced by JWT later
         return http.build();
