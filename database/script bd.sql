@@ -1,5 +1,5 @@
-DROP DATABASE petconecta;
 CREATE DATABASE petconecta;
+
 
 USE petconecta;
 
