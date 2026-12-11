@@ -1,112 +1,72 @@
 package com.petconecta.backend.controller;
 
-import org.springframework.ui.Model;
 import com.petconecta.backend.dto.HistoricoRequest;
 import com.petconecta.backend.dto.HistoricoResponse;
 import com.petconecta.backend.model.TipoHistorico;
+import com.petconecta.backend.model.UsuarioDetails;
 import com.petconecta.backend.service.HistoricoService;
 import jakarta.validation.Valid;
-import org.springframework.stereotype.Controller;
-import org.springframework.validation.BindingResult;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import java.time.LocalDate;
+import java.net.URI;
+import java.util.List;
 
-@Controller
+@RestController
 @RequestMapping("/historicos")
 public class HistoricoController {
+
     private final HistoricoService historicoService;
 
     public HistoricoController(HistoricoService historicoService) {
         this.historicoService = historicoService;
     }
 
-    //
+    // GET /api/historicos/tipos  -> ["VACINA", "CONSULTA", ...]
+    @GetMapping("/tipos")
+    public TipoHistorico[] tipos() {
+        return TipoHistorico.values();
+    }
+
+    // GET /api/historicos/animal/5
     @GetMapping("/animal/{idAnimal}")
-    public String listar(@PathVariable Long idAnimal, Model model) {
-        model.addAttribute("historicos", historicoService.listarPorAnimal(idAnimal));
-        model.addAttribute("idAnimal", idAnimal);
-        model.addAttribute("tipos", TipoHistorico.values());
-        return "historico_animal";
-
-    }
-    @GetMapping("/animal/{idAnimal}/novo")
-    public String exibirFormularioCadastro(@PathVariable Long idAnimal, Model model) {
-        HistoricoRequest dto = new HistoricoRequest();
-        dto.setIdAnimal(idAnimal);
-        dto.setData(LocalDate.now());
-        model.addAttribute("historico", dto);
-        model.addAttribute("idAnimal", idAnimal);
-        model.addAttribute("tipos", TipoHistorico.values());
-        return "historico_formulario";
+    public List<HistoricoResponse> listar(@PathVariable Long idAnimal) {
+        return historicoService.listarPorAnimal(idAnimal);
     }
 
-    @PostMapping("/animal/{idAnimal}")
-    public String cadastrar(@PathVariable Long idAnimal,
-                            @Valid @ModelAttribute("historico") HistoricoRequest dto,
-                            BindingResult resultado,
-                            Model model) {
-        dto.setIdAnimal(idAnimal);
-        if (resultado.hasErrors()) {
-            model.addAttribute("idAnimal", idAnimal);
-            model.addAttribute("tipos", TipoHistorico.values());
-            return "historico_formulario";
-        }
-        try {
-            historicoService.registrar(dto);
-        } catch (IllegalArgumentException e) {
-            model.addAttribute("erro", e.getMessage());
-            model.addAttribute("idAnimal", idAnimal);
-            model.addAttribute("tipos", TipoHistorico.values());
-            return "historico_formulario";
-        }
-        return "redirect:/historicos/animal/" + idAnimal;
+    // GET /api/historicos/12  (the front-end uses it to prefill the edit form)
+    @GetMapping("/{id}")
+    public HistoricoResponse buscarPorId(@PathVariable Long id) {
+        return historicoService.buscarPorId(id);
     }
 
-    @GetMapping("/{id}/editar")
-    public String exibirFormularioEdicao(@PathVariable Long id, Model model) {
-        HistoricoResponse historico = historicoService.buscarPorId(id);
-        HistoricoRequest dto = new HistoricoRequest();
-        dto.setTipo(historico.getTipo());
-        dto.setDescricao(historico.getDescricao());
-        dto.setData(historico.getData());
-        dto.setIdAnimal(historico.getIdAnimal());
-        dto.setIdProntuario(historico.getIdProntuario());
-        dto.setIdResponsavel(historico.getIdResponsavel());
+    // POST /api/historicos/animal/5
+    @PostMapping("/animal/{idAnimal}/registrar")
+    public ResponseEntity<HistoricoResponse> cadastrar(
+            @PathVariable Long idAnimal,
+            @Valid @RequestBody HistoricoRequest dto,
+            @AuthenticationPrincipal UsuarioDetails usuario) {
+        dto.setIdAnimal(idAnimal);                                   // the URL wins over the body
+        HistoricoResponse criado = historicoService.registrar(dto, usuario.getId());
 
-        model.addAttribute("historico", dto);
-        model.addAttribute("idHistorico", id);
-        model.addAttribute("idAnimal", historico.getIdAnimal());
-        model.addAttribute("tipos", TipoHistorico.values());
-        return "historico_formulario";
+        URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/historicos/{id}").buildAndExpand(criado.getIdHistorico()).toUri();
+        return ResponseEntity.created(location).body(criado);
     }
 
-    @PostMapping("/{id}")
-    public String atualizar(@PathVariable Long id,
-                            @Valid @ModelAttribute("historico") HistoricoRequest dto,
-                            BindingResult resultado,
-                            Model model) {
-        if (resultado.hasErrors()) {
-            model.addAttribute("idHistorico", id);
-            model.addAttribute("idAnimal", dto.getIdAnimal());
-            model.addAttribute("tipos", TipoHistorico.values());
-            return "historico_formulario";
-        }
-        try {
-            historicoService.atualizar(id, dto);
-        } catch (IllegalArgumentException e) {
-            model.addAttribute("erro", e.getMessage());
-            model.addAttribute("idHistorico", id);
-            model.addAttribute("idAnimal", dto.getIdAnimal());
-            model.addAttribute("tipos", TipoHistorico.values());
-            return "historico_formulario";
-        }
-        return "redirect:/historicos/animal/" + dto.getIdAnimal();
+    @PutMapping("/{id}")
+    public HistoricoResponse atualizar(@PathVariable Long id,
+                                       @Valid @RequestBody HistoricoRequest dto) {
+        historicoService.atualizar(id, dto);
+        return historicoService.buscarPorId(id);
     }
 
-    @PostMapping("/{id}/excluir")
-    public String excluir(@PathVariable Long id, @RequestParam Long idAnimal) {
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void excluir(@PathVariable Long id) {
         historicoService.excluir(id);
-        return "redirect:/historicos/animal/" + idAnimal;
     }
 }
