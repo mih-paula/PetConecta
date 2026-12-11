@@ -11,3 +11,11 @@ export function listar({ tipo, page = 0, size = 9 } = {}) {
 export function buscarPorId(id) {
   return api.get(`/animais/${id}`)
 }
+
+export function criar(dados) {
+  return api.post('/animais', dados)
+}
+
+export function atualizar(id, dados) {
+  return api.put(`/animais/${id}`, dados)
+}

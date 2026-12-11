@@ -30,6 +30,22 @@ function encodeBasic({ email, senha }) {
   return `Basic ${btoa(binary)}`
 }
 
+function extrairMensagem(data) {
+  if (typeof data === 'string' && data.trim()) return data
+
+  if (data && typeof data === 'object') {
+    if (Array.isArray(data.errors) && data.errors.length > 0) {
+      const detalhes = data.errors
+        .map((erro) => (erro.field ? `${erro.field}: ${erro.defaultMessage}` : erro.defaultMessage))
+        .filter(Boolean)
+      if (detalhes.length > 0) return detalhes.join('; ')
+    }
+    if (data.message) return data.message
+  }
+
+  return 'Não foi possível concluir a solicitação.'
+}
+
 async function request(path, { method = 'GET', body, auth, skipAuthRedirect = false } = {}) {
   const headers = { Accept: 'application/json' }
   const credential = auth ?? credentials
@@ -72,11 +88,7 @@ async function request(path, { method = 'GET', body, auth, skipAuthRedirect = fa
   }
 
   if (!response.ok) {
-    const message =
-      (typeof data === 'string' && data.trim()) ||
-      (data && typeof data === 'object' && data.message) ||
-      'Não foi possível concluir a solicitação.'
-    throw new ApiError(response.status, message)
+    throw new ApiError(response.status, extrairMensagem(data))
   }
 
   return data

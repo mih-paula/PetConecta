@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import Animais from './pages/Animais'
 import AnimalDetalhe from './pages/AnimalDetalhe'
+import AnimalFormulario from './pages/AnimalFormulario'
 import EmConstrucao from './pages/EmConstrucao'
 import Login from './pages/Login'
 import TrocarSenha from './pages/TrocarSenha'
@@ -17,9 +18,9 @@ export default function App() {
 
         <Route element={<Layout />}>
           <Route path="/animais" element={<Animais />} />
-          <Route path="/animais/novo" element={<EmConstrucao titulo="Cadastro de Animal" />} />
+          <Route path="/animais/novo" element={<AnimalFormulario />} />
           <Route path="/animais/:id" element={<AnimalDetalhe />} />
-          <Route path="/animais/:id/editar" element={<EmConstrucao titulo="Editar Animal" />} />
+          <Route path="/animais/:id/editar" element={<AnimalFormulario />} />
           <Route
             path="/animais/:id/historico"
             element={<EmConstrucao titulo="Histórico do Animal" />}
