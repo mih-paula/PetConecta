@@ -10,14 +10,14 @@ public class Adotante {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    private long id;
+    private long id_adotante;
 
-    public long getId() {
-        return id;
+    public long getId_adotante() {
+        return id_adotante;
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public void setId_adotante(long id_adotante) {
+        this.id_adotante = id_adotante;
     }
 
     private String nome_completo;
