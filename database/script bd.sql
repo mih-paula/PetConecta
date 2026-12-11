@@ -1,3 +1,4 @@
+DROP DATABASE IF EXISTS petconecta;
 CREATE DATABASE petconecta;
 
 
