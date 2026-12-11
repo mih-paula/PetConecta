@@ -6,7 +6,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import java.time.LocalDate;
 
 public record ArquivarAdocaoRequest (
-        @NotNull Long id_adotante,
+        @NotNull Long idAdotante,
         @NotNull @PastOrPresent LocalDate dataAdocao
 ){}
 
