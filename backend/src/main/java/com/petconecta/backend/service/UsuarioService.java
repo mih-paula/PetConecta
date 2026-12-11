@@ -37,8 +37,11 @@ public class UsuarioService {
         Usuario usuario = new Usuario();
         usuario.setNome(request.nome().trim());
         usuario.setEmail(email);
-        usuario.setSenha(passwordEncoder.encode(request.senha())); // hash here
-        usuario.setPapel(Papel.VOLUNTARIO); // always; coordinators are promoted separately
+        usuario.setSenha(passwordEncoder.encode(request.senha()));
+        usuario.setAtivo(true); // if your Usuario has this field
+
+        // first user ever becomes coordinator, everyone after is a volunteer
+        usuario.setPapel(usuarioRepository.count() == 0 ? Papel.COORDENADOR : Papel.VOLUNTARIO);
 
         return UsuarioResponse.from(usuarioRepository.save(usuario));
     }

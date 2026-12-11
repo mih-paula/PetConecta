@@ -1,5 +1,6 @@
 package com.petconecta.backend.controller;
 
+import com.petconecta.backend.dto.AlterarSenhaRequest;
 import com.petconecta.backend.dto.RegistroRequest;
 import com.petconecta.backend.dto.UsuarioResponse;
 import com.petconecta.backend.model.Usuario;
@@ -36,5 +37,12 @@ public class AuthController {
     public UsuarioResponse me(@AuthenticationPrincipal UsuarioDetails details) {
         Usuario u = usuarioRepository.findById(details.getId()).orElseThrow();
         return UsuarioResponse.from(u);
+    }
+
+    @PatchMapping("/senha")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void alterarSenha(@Valid @RequestBody AlterarSenhaRequest request,
+                             @AuthenticationPrincipal UsuarioDetails details) {
+        usuarioService.alterarSenha(details.getId(), request);
     }
 }
