@@ -34,7 +34,7 @@ public class ProntuarioService {
 
     //+registrar(idAnimal, dados): void
     @Transactional
-    public void registrar(Long idAnimal, ProntuarioRequest dados) {
+    public ProntuarioResponse registrar(Long idAnimal, ProntuarioRequest dados) {
         if (idAnimal == null) {
             throw new IllegalArgumentException("O animal é obrigatório para registrar o prontuário.");
         }
@@ -45,7 +45,7 @@ public class ProntuarioService {
         Animal animal = animalRepository.findById(idAnimal)
                 .orElseThrow(() -> new IllegalArgumentException("Animal não encontrado: " + idAnimal));
 
-        Prontuario prontuario = prontuarioRepository.findByAnimal(animalRepository.findById(idAnimal).get().getId())
+        Prontuario prontuario = prontuarioRepository.findByAnimalId(animalRepository.findById(idAnimal).get().getId())
                 .orElseGet(() -> {
                     Prontuario novo = new Prontuario();
                     novo.setAnimal(animal);
@@ -58,6 +58,7 @@ public class ProntuarioService {
                 : SituacaoCastrado.NAO_SE_APLICA);
 
         prontuarioRepository.save(prontuario);
+        return null;
     }
 
     @Transactional(readOnly = true)
@@ -65,7 +66,7 @@ public class ProntuarioService {
         if (idAnimal == null) {
             throw new IllegalArgumentException("O animal é obrigatório.");
         }
-        return prontuarioRepository.findByAnimal(animalRepository.findById(idAnimal).get().getId()).map(this::toResponseDTO);
+        return prontuarioRepository.findByAnimalId(animalRepository.findById(idAnimal).get().getId()).map(this::toResponseDTO);
     }
 
     @Transactional(readOnly = true)
