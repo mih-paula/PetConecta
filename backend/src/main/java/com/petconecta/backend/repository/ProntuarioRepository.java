@@ -10,6 +10,6 @@ import java.util.Optional;
 public interface ProntuarioRepository extends JpaRepository<Prontuario, Long> {
 
     // animal 1 possui 1 prontuario
-    Optional<Prontuario> findByAnimal(Long idAnimal);
+    Optional<Prontuario> findByAnimalId(Long idAnimal);
 
 }

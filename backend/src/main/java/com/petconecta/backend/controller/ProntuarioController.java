@@ -1,19 +1,22 @@
 package com.petconecta.backend.controller;
 
-import org.springframework.ui.Model;
 import com.petconecta.backend.dto.ProntuarioRequest;
 import com.petconecta.backend.dto.ProntuarioResponse;
 import com.petconecta.backend.dto.VacinaRequest;
+import com.petconecta.backend.dto.VacinaResponse;
 import com.petconecta.backend.model.EstadoSaude;
 import com.petconecta.backend.model.SituacaoCastrado;
 import com.petconecta.backend.service.ProntuarioService;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
-import org.springframework.stereotype.Controller;
-import org.springframework.validation.BindingResult;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
 
-@Controller
+@RestController
 @RequestMapping("/prontuarios")
 public class ProntuarioController {
 
@@ -23,82 +26,41 @@ public class ProntuarioController {
         this.prontuarioService = prontuarioService;
     }
 
-    @GetMapping("/animal/{idAnimal}")
-    public String exibirDetalhe(@PathVariable Long idAnimal, Model model) {
-        ProntuarioResponse atual = prontuarioService.buscarPorAnimal(idAnimal).orElse(null);
-        preencherModeloDetalhe(idAnimal, atual, model);
-
-        ProntuarioRequest formulario = new ProntuarioRequest();
-        if (atual != null) {
-            formulario.setEstadoSaude(atual.getEstadoSaude());
-            formulario.setSituacaoCastrado(atual.getSituacaoCastrado());
-        }
-        model.addAttribute("dadosProntuario", formulario);
-        return "detalhe_animal";
+    @GetMapping("/opcoes")
+    public Map<String, Object> opcoes() {
+        return Map.of("estadosSaude", EstadoSaude.values(),
+                "situacoesCastrado", SituacaoCastrado.values());
     }
 
-    //+registrar(idAnimal, dados): String
-    @PostMapping("/animal/{idAnimal}")
-    public String registrar(@PathVariable Long idAnimal,
-                            @Valid @ModelAttribute("dadosProntuario") ProntuarioRequest dados,
-                            BindingResult resultado,
-                            Model model) {
-        if (resultado.hasErrors()) {
-            preencherModeloDetalhe(idAnimal, model);
-            return "detalhe_animal";
-        }
-        try {
-            prontuarioService.registrar(idAnimal, dados);
-        } catch (IllegalArgumentException e) {
-            model.addAttribute("erro", e.getMessage());
-            preencherModeloDetalhe(idAnimal, model);
-            return "detalhe_animal";
-        }
-        return "redirect:/prontuarios/animal/" + idAnimal;
+    @GetMapping("/animal/{idAnimal}")
+    public ProntuarioResponse buscarPorAnimal(@PathVariable Long idAnimal) {
+        return prontuarioService.buscarPorAnimal(idAnimal)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Prontuário não encontrado para o animal: " + idAnimal));
+    }
+
+    @PostMapping("animal/{idAnimal}")
+    public ProntuarioResponse registrar(@PathVariable Long idAnimal,
+                                        @Valid @RequestBody ProntuarioRequest dados) {
+        return prontuarioService.registrar(idAnimal, dados);
     }
 
     @PostMapping("/{idProntuario}/vacinas")
-    public String adicionarVacina(@PathVariable Long idProntuario,
-                                  @Valid @ModelAttribute("novaVacina") VacinaRequest vacina,
-                                  BindingResult resultado,
-                                  Model model) {
-        Long idAnimal = prontuarioService.buscarPorId(idProntuario).getIdAnimal();
-
-        if (resultado.hasErrors()) {
-            preencherModeloDetalhe(idAnimal, model);
-            return "detalhe_animal";
-        }
-        try {
-            prontuarioService.adicionarVacina(idProntuario, vacina);
-        } catch (IllegalArgumentException e) {
-            model.addAttribute("erro", e.getMessage());
-            preencherModeloDetalhe(idAnimal, model);
-            return "detalhe_animal";
-        }
-        return "redirect:/prontuarios/animal/" + idAnimal;
+    @ResponseStatus(HttpStatus.CREATED)
+    public VacinaResponse adicionarVacina(@PathVariable Long idProntuario,
+                                          @Valid @RequestBody VacinaRequest vacina) {
+        return prontuarioService.adicionarVacina(idProntuario, vacina);
     }
 
-    @PostMapping("/{idProntuario}/vacinas/{idVacina}/excluir")
-    public String removerVacina(@PathVariable Long idProntuario,
-                                @PathVariable Long idVacina) {
-        Long idAnimal = prontuarioService.buscarPorId(idProntuario).getIdAnimal();
+    @GetMapping("/{idProntuario}/vacinas")
+    public List<VacinaResponse> listarVacinas(@PathVariable Long idProntuario) {
+        return prontuarioService.listarVacinas(idProntuario);
+    }
+
+    @DeleteMapping("/{idProntuario}/vacinas/{idVacina}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void removerVacina(@PathVariable Long idProntuario,
+                              @PathVariable Long idVacina) {
         prontuarioService.removerVacina(idVacina);
-        return "redirect:/prontuarios/animal/" + idAnimal;
-    }
-
-
-
-    private void preencherModeloDetalhe(Long idAnimal, Model model) {
-        preencherModeloDetalhe(idAnimal, prontuarioService.buscarPorAnimal(idAnimal).orElse(null), model);
-    }
-
-    private void preencherModeloDetalhe(Long idAnimal, ProntuarioResponse prontuario, Model model) {
-        model.addAttribute("prontuario", prontuario);
-        model.addAttribute("idAnimal", idAnimal);
-        model.addAttribute("estadosSaude", EstadoSaude.values());
-        model.addAttribute("situacoesCastrado", SituacaoCastrado.values());
-        if (!model.containsAttribute("novaVacina")) {
-            model.addAttribute("novaVacina", new VacinaRequest());
-        }
     }
 }
