@@ -1,6 +1,4 @@
 package com.petconecta.backend.model;
-
-
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
