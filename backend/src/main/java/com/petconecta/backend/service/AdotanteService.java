@@ -6,6 +6,8 @@ import com.petconecta.backend.model.Adotante;
 import com.petconecta.backend.model.Endereco;
 import com.petconecta.backend.repository.AdotanteRepository;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +23,7 @@ public class AdotanteService {
 
     //reads
 
-    public page<AdotanteResponse> listar(String nome, Pageable pageable){
+    public Page<AdotanteResponse> listar(String nome, Pageable pageable){
         String filtro = (nome == null) ?"": nome.trim();
         return adotanteRepository.buscarPorNome(filtro, pageable).map(AdotanteResponse :: from);
     }
@@ -36,7 +38,7 @@ public class AdotanteService {
     @Transactional
     public AdotanteResponse criar(AdotanteRequest request){
         Adotante adotante = new Adotante();
-        adotante.setIdEndereco(new Endereco());
+        adotante.setEndereco(new Endereco());
         copiarDados(request, adotante);
         return AdotanteResponse.from(adotanteRepository.save(adotante));
     }
@@ -59,12 +61,12 @@ public class AdotanteService {
         adotante.setNome_completo(request.nomeCompleto().trim());
         adotante.setTelefone(request.telefone().trim());
 
-        Endereco endereco = adotante.getIdEndereco();
-        endereco.setUf(request.uf().trim.toUpperCase());
+        Endereco endereco = adotante.getEndereco();
+        endereco.setUf(request.uf().trim().toUpperCase());
         endereco.setCidade(request.cidade().trim());
         endereco.setBairro(request.bairro().trim());
         endereco.setRua(request.rua().trim());
-        endereco.setNum_casa(request.numeroCasa());
+        endereco.setNumCasa(request.numeroCasa());
     }
 }
 

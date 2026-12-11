@@ -11,11 +11,11 @@ public record AdotanteResponse (
         String cidade,
         String bairro,
         String rua,
-        int numeroCasa
+        Long numCasa
 
 ) {
     public static AdotanteResponse from(Adotante a) {
-        Endereco e = a.getIdEndereco();
+        Endereco e = a.getEndereco();
         return new AdotanteResponse(
                 a.getId_adotante(),
                 a.getNome_completo(),
@@ -24,7 +24,7 @@ public record AdotanteResponse (
                 e.getCidade(),
                 e.getBairro(),
                 e.getRua(),
-                e.getNum_casa()
+                e.getNumCasa()
         );
     }
 }

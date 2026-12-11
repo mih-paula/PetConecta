@@ -15,6 +15,10 @@ public class Endereco {
         return id_endereco;
     }
 
+    public void setId_endereco(long id_endereco) {
+        this.id_endereco = id_endereco;
+    }
+
     private String uf;
 
     public String getUf() {
@@ -54,13 +58,14 @@ public class Endereco {
         this.rua = rua;
     }
 
-    private int num_casa;
+    @Column(name = "numero_casa")
+    private Long numCasa;
 
-    public int getNum_casa() {
-        return num_casa;
+    public Long getNumCasa() {
+        return numCasa;
     }
 
-    public void setNum_casa(int num_casa) {
-        this.num_casa = num_casa;
+    public void setNumCasa(Long numCasa) {
+        this.numCasa = numCasa;
     }
 }

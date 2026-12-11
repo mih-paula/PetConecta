@@ -10,13 +10,13 @@ public class Adotante {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    private long id_adotante;
+    private Long id_adotante;
 
-    public long getId_adotante() {
+    public Long getId_adotante() {
         return id_adotante;
     }
 
-    public void setId_adotante(long id_adotante) {
+    public void setId_adotante(Long id_adotante) {
         this.id_adotante = id_adotante;
     }
 
@@ -40,13 +40,15 @@ public class Adotante {
         this.telefone = telefone;
     }
 
-    private long idEndereco;
+    @OneToOne(cascade = CascadeType.ALL, optional = false) //cada adotante tem somente um endereço
+    @JoinColumn(name = "id_endereco", nullable = false, unique = true)
+    private Endereco endereco;
 
-    public long getIdEndereco() {
-        return idEndereco;
+    public Endereco getEndereco() {
+        return endereco;
     }
 
-    public void setIdEndereco(long idEndereco) {
-        this.idEndereco = idEndereco;
+    public void setEndereco(Endereco endereco) {
+        this.endereco = endereco;
     }
 }
