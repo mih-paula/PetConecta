@@ -6,6 +6,4 @@ public enum TipoHistorico {
         EXAME,
         ACIDENTE,
         ATUALIZACAO_SAUDE,
-        ADOCAO,
-        OBITO
 }
