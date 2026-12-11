@@ -40,7 +40,7 @@ public class HistoricoService {
         if (idAnimal == null) {
             throw new IllegalArgumentException("O animal é obrigatório para listar o histórico.");
         }
-        return historicoRepository.findByAnimal_IdAnimalOrderByDataDesc(idAnimal)
+        return historicoRepository.findByAnimal(animalRepository.findById(idAnimal))
                 .stream()
                 .map(this::toResponse)
                 .toList();

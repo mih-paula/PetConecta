@@ -15,6 +15,8 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     // Login (UsuarioDetailsService) and "find by email"
     Optional<Usuario> findByEmail(String email);
 
+    Optional<Usuario> findById(Long id);
+
     // Registration: reject duplicate emails
     boolean existsByEmail(String email);
 

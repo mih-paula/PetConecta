@@ -1,5 +1,6 @@
 package com.petconecta.backend.repository;
 import com.petconecta.backend.model.Animal;
+import com.petconecta.backend.model.TipoHistorico;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,6 +11,8 @@ import java.util.List;
 @Repository
 public interface AnimalRepository extends JpaRepository<Animal, Long> {
     // Listar os animais ativos (arquivamento = false)
+
+    Page<Animal> findById(Long id, Pageable pageable);
     List<Animal> findByStatusArquivamentoFalse();
     Page<Animal> findByStatusArquivamentoFalse(Pageable pageable);
 
