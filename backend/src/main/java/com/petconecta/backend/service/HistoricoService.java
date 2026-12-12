@@ -101,7 +101,6 @@ public class HistoricoService {
         historico.setTipo(dto.getTipo());
         historico.setDescricao(dto.getDescricao());
         historico.setData(dto.getData() != null ? dto.getData() : LocalDate.now());
-        historico.setAnimal(buscarAnimal(dto.getIdAnimal()));
     }
 
     private Animal buscarAnimal(Long idAnimal) {
