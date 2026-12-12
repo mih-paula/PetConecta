@@ -29,8 +29,9 @@ public class AnimalController {
     @GetMapping
     public Page<AnimalResponse> listar(
             @RequestParam(required = false) String tipo,
+            @RequestParam(required = false) String nome,
             @PageableDefault(size = 10, sort = "nome") Pageable pageable) {
-        return animalService.listar(tipo, pageable);
+        return animalService.listar(tipo, nome, pageable);
     }
 
     // GET /animais/disponiveis

@@ -23,8 +23,10 @@ public interface AnimalRepository extends JpaRepository<Animal, Long> {
     Page<Animal> findByTipoIgnoreCaseAndStatusArquivamentoFalse(String tipo, Pageable pageable);
 
     // Encontrar por nome ignorando case
-    List<Animal> findByNomeContainingIgnoreCaseAndStatusArquivamentoFalse(String nome);
+    Page<Animal> findByNomeContainingIgnoreCaseAndStatusArquivamentoFalse(String nome, Pageable pageable);
 
+    Page<Animal> findByTipoIgnoreCaseAndNomeContainingIgnoreCaseAndStatusArquivamentoFalse(
+            String nome, String tipo, Pageable pageable);
     // Listar todos os animais adicionados por um usuário específico
     List<Animal> findByAdicionadoPorId(Long usuarioId);
 }

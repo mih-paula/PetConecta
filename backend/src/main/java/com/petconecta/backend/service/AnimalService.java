@@ -29,10 +29,19 @@ public class AnimalService {
 
     // ---------- Reads ----------
 
-    public Page<AnimalResponse> listar(String tipo, Pageable pageable) {
-        Page<Animal> page = (tipo == null || tipo.isBlank())
-                ? animalRepository.findByStatusArquivamentoFalse(pageable)
-                : animalRepository.findByTipoIgnoreCaseAndStatusArquivamentoFalse(tipo, pageable);
+    public Page<AnimalResponse> listar(String tipo, String nome, Pageable pageable) {
+        boolean semTipo = (tipo == null || tipo.isBlank());
+        boolean semNome = (nome == null || nome.isBlank());
+
+        Page<Animal> page =
+                (!semTipo && !semNome)
+                        ? animalRepository.findByTipoIgnoreCaseAndNomeContainingIgnoreCaseAndStatusArquivamentoFalse(tipo, nome, pageable)
+                        : !semTipo
+                        ? animalRepository.findByTipoIgnoreCaseAndStatusArquivamentoFalse(tipo, pageable)
+                        : !semNome
+                        ? animalRepository.findByNomeContainingIgnoreCaseAndStatusArquivamentoFalse(nome, pageable)
+                        : animalRepository.findByStatusArquivamentoFalse(pageable);
+
         return page.map(AnimalResponse::from);
     }
 
