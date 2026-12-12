@@ -115,3 +115,73 @@ INSERT INTO usuario (id, papel, nome, telefone, email, senha) VALUES
 SELECT * FROM usuario;
 
 
+-- Dados de exemplo para demonstrar os JOINs
+
+INSERT INTO tb_animais (id, nome, tipo, raca_especie, sexo, idade, peso, status_arquivamento, disponivel_adocao, data_chegada, adicionado_por_id, editado_por_id) VALUES
+(1, 'Rex',  'CANINO', 'Vira-lata', 0, 3, 12.5, FALSE, TRUE,  '2025-11-01', 1, NULL),
+(2, 'Mimi', 'FELINO', 'Siamês',    1, 2, 4.2,  FALSE, TRUE,  '2025-12-10', 2, NULL),
+(3, 'Luna', 'CANINO', 'Poodle',    1, 5, 8.0,  TRUE,  FALSE, '2025-09-20', 1, 1),
+(4, 'Kiko', 'AVE',    'Calopsita', 0, 1, 0.1,  FALSE, TRUE,  '2026-01-15', 3, NULL);
+
+INSERT INTO prontuario (id_prontuario, id_animal, estado_saude, situacao_castrado) VALUES
+(1, 1, 1, 0),
+(2, 2, 2, 1),
+(3, 4, 1, 2);
+
+INSERT INTO vacina (id_vacina, id_prontuario, vacina, data_vacina) VALUES
+(1, 1, 'V8', '2025-11-05'),
+(2, 1, 'Antirrábica', '2025-12-01'),
+(3, 2, 'V3', '2026-01-10');
+
+INSERT INTO historico (id_historico, tipo, descricao, data, id_animal, id_prontuario, adicionado_por_id) VALUES
+(1, 'CONSULTA', 'Check-up inicial', '2025-11-02', 1, 1, 1),
+(2, 'EXAME', 'Exame de sangue', '2025-11-20', 1, 1, 2),
+(3, 'ATUALIZACAO_SAUDE', 'Vermifugação', '2026-01-12', 2, 2, 1),
+(4, 'ACIDENTE', 'Torção na pata', '2026-02-20', 3, NULL, 3),
+(5, 'CONSULTA', 'Retorno pós-adoção', '2026-03-15', 3, NULL, 1);
+
+INSERT INTO adotante (id_adotante, nome_completo, telefone, id_endereco) VALUES
+(1, 'João Silva', '(94) 98888-1111', 1),
+(2, 'Ana Souza',  '(94) 98888-2222', 2);
+
+INSERT INTO arquivamento (id_arquivamento, data_arquivamento, tipo, arquivado_por, id_animal) VALUES
+(1, '2026-03-10', TRUE, 1, 3);
+
+INSERT INTO arquivamento_adocao (id_arquivamento, data_adocao, id_adotante) VALUES
+(1, '2026-03-10', 1);
+
+
+-- Demonstração dos JOINs
+
+-- 1) NATURAL JOIN: adotante e endereco
+--    (a unica coluna de mesmo nome e id_endereco, entao o join sai por ela)
+SELECT nome_completo, cidade, uf
+FROM adotante
+NATURAL JOIN endereco;
+
+-- 2) INNER JOIN: animal e quem cadastrou
+SELECT a.nome AS animal, u.nome AS cadastrado_por
+FROM tb_animais a
+INNER JOIN usuario u ON u.id = a.adicionado_por_id;
+
+-- 3) LEFT JOIN: todos os animais, mesmo os que nao tem prontuario
+SELECT a.nome AS animal, p.estado_saude
+FROM tb_animais a
+LEFT JOIN prontuario p ON p.id_animal = a.id;
+
+-- 4) RIGHT JOIN: mesmo resultado, escrito pelo outro lado
+SELECT a.nome AS animal, p.estado_saude
+FROM prontuario p
+RIGHT JOIN tb_animais a ON p.id_animal = a.id;
+
+-- 5) FULL OUTER JOIN
+--    historico.id_prontuario e nulo, entao os dois lados podem ter linhas sem par
+SELECT h.id_historico, p.id_prontuario
+FROM historico h
+LEFT JOIN prontuario p ON p.id_prontuario = h.id_prontuario
+UNION
+SELECT h.id_historico, p.id_prontuario
+FROM historico h
+RIGHT JOIN prontuario p ON p.id_prontuario = h.id_prontuario;
+
+
