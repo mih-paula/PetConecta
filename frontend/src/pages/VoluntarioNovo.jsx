@@ -16,7 +16,7 @@ function validar(valores) {
   if (!valores.nome.trim()) return 'Informe o nome completo.'
   if (!valores.email.trim()) return 'Informe o e-mail.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valores.email.trim())) return 'Informe um e-mail válido.'
-  if (valores.senha.length < 8) return 'A senha provisória deve ter no mínimo 8 caracteres.'
+  if (valores.senha.length < 8) return 'A senha deve ter no mínimo 8 caracteres.'
   return ''
 }
 
@@ -111,7 +111,7 @@ export default function VoluntarioNovo() {
           </div>
 
           <div className="max-w-md">
-            <Campo label="Senha provisória" htmlFor="voluntario-senha">
+            <Campo label="Senha" htmlFor="voluntario-senha">
               <input
                 id="voluntario-senha"
                 type="password"

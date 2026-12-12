@@ -9,7 +9,6 @@ import ArquivarAnimal from './pages/ArquivarAnimal'
 import ArquivamentoDetalhe from './pages/ArquivamentoDetalhe'
 import Arquivamentos from './pages/Arquivamentos'
 import Login from './pages/Login'
-import TrocarSenha from './pages/TrocarSenha'
 import VoluntarioNovo from './pages/VoluntarioNovo'
 
 export default function App() {
@@ -18,8 +17,6 @@ export default function App() {
       <Route path="/login" element={<Login />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/senha" element={<TrocarSenha />} />
-
         <Route element={<Layout />}>
           <Route path="/animais" element={<Animais />} />
           <Route path="/animais/novo" element={<AnimalFormulario />} />

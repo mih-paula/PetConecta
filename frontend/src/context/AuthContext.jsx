@@ -28,19 +28,9 @@ export function AuthProvider({ children }) {
     return dados
   }, [])
 
-  const alterarSenha = useCallback(
-    async (senhaAtual, novaSenha) => {
-      await authApi.alterarSenha(senhaAtual, novaSenha)
-      if (usuario?.email) {
-        setCredentials({ email: usuario.email, senha: novaSenha })
-      }
-    },
-    [usuario],
-  )
-
   const value = useMemo(
-    () => ({ usuario, autenticado: Boolean(usuario), login, logout, alterarSenha }),
-    [usuario, login, logout, alterarSenha],
+    () => ({ usuario, autenticado: Boolean(usuario), login, logout }),
+    [usuario, login, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
