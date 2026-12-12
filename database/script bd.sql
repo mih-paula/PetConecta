@@ -27,6 +27,7 @@ perfil ENUM('VOLUNTARIO','COORDENADOR') NOT NULL DEFAULT 'VOLUNTARIO',
 nome_completo VARCHAR(150) NOT NULL,
 telefone VARCHAR(20) NOT NULL,
 email VARCHAR(150) NOT NULL UNIQUE,
+senha VARCHAR()
 senha_hash VARCHAR(255) NOT NULL,
 trocar_senha   BOOLEAN      NOT NULL DEFAULT FALSE,   -- TRUE = senha provisoria (troca no 1o acesso)
 ativo BOOLEAN NOT NULL DEFAULT TRUE,
@@ -120,5 +121,13 @@ INSERT INTO usuario (id_usuario, perfil, nome_completo, telefone, email, senha_h
 
 SELECT * FROM usuario;
 
+UPDATE usuario SET perfil = 'COORDENADOR' WHERE email = 'maria@email.com';
+
+SELECT * FROM usuario;
+DESCRIBE usuario;
+
+UPDATE usuario
+SET senha = '$2a$10$i8ZatadDfHhsrwjv0GJFw.eunVmyG6shLVKidzEFChTuatfQozD.C'
+WHERE email IN ('marcela@ong.org', 'emile@ong.org', 'erika@ong.org');
 
 

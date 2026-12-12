@@ -29,6 +29,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/auth/registrar").permitAll()
                         .requestMatchers("/historicos/tipos").permitAll()
                         .requestMatchers("/animais").permitAll()
+                        // recursos estáticos do SPA (build do frontend embutido no jar)
+                        .requestMatchers("/", "/index.html", "/favicon.svg", "/assets/**").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated())
                         .httpBasic(basic -> basic.authenticationEntryPoint(

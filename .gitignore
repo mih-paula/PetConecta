@@ -1,0 +1,16 @@
+# Credenciais / ambiente (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Build
+target/
+dist/
+node_modules/
+
+# IDE
+.idea/
+*.iml
+
+# Sistema
+.DS_Store

@@ -1,4 +1,6 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
+// Em dev aponta para o backend local; no build de produção usa a mesma origem
+// (o frontend é servido pelo próprio Spring Boot), a menos que VITE_API_URL seja definido.
+const BASE_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? 'http://localhost:8080' : '')
 
 let credentials = null
 let onUnauthorized = null
