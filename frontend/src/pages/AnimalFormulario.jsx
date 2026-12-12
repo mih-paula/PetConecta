@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import AnimalForm from '../components/animal/AnimalForm'
+import EstadoCastradoFields from '../components/prontuario/EstadoCastradoFields'
 import { atualizar, buscarPorId, criar } from '../api/animais'
+import { salvar as salvarProntuario } from '../api/prontuarios'
 import { ApiError } from '../api/client'
 import { paraFormulario, paraPayload, validar, valoresIniciais } from '../utils/animal'
+import { ESTADO_SAUDE_PADRAO, SITUACAO_CASTRADO_PADRAO } from '../utils/prontuario'
 
 export default function AnimalFormulario() {
   const { id } = useParams()
@@ -11,6 +14,10 @@ export default function AnimalFormulario() {
   const editando = Boolean(id)
 
   const [valores, setValores] = useState(valoresIniciais)
+  const [prontuario, setProntuario] = useState(() => ({
+    estadoSaude: ESTADO_SAUDE_PADRAO,
+    situacaoCastrado: SITUACAO_CASTRADO_PADRAO,
+  }))
   const [carregando, setCarregando] = useState(editando)
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState('')
@@ -53,8 +60,26 @@ export default function AnimalFormulario() {
     setSalvando(true)
     try {
       const payload = paraPayload(valores)
-      const salvo = editando ? await atualizar(id, payload) : await criar(payload)
-      navigate(`/animais/${salvo.id}`)
+
+      if (editando) {
+        const salvo = await atualizar(id, payload)
+        navigate(`/animais/${salvo.id}`)
+        return
+      }
+
+      const salvo = await criar(payload)
+      try {
+        await salvarProntuario(salvo.id, prontuario)
+        navigate(`/animais/${salvo.id}`)
+      } catch (e) {
+        if (e instanceof ApiError && e.status === 401) return
+        navigate(`/animais/${salvo.id}`, {
+          replace: true,
+          state: {
+            mensagem: 'Animal salvo, mas o prontuário não foi salvo. Preencha-o aqui.',
+          },
+        })
+      }
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) return
       setErro(e.message || 'Não foi possível salvar o animal.')
@@ -104,7 +129,14 @@ export default function AnimalFormulario() {
         onCancelar={cancelar}
         salvando={salvando}
         erro={erro}
-      />
+      >
+        {!editando && (
+          <div className="border-t border-brand-border pt-4">
+            <h3 className="mb-3 font-extrabold text-brand-blue">Prontuário</h3>
+            <EstadoCastradoFields valores={prontuario} onChange={setProntuario} />
+          </div>
+        )}
+      </AnimalForm>
     </section>
   )
 }

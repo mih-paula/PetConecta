@@ -10,3 +10,7 @@ export function login(email, senha) {
 export function alterarSenha(senhaAtual, novaSenha) {
   return api.patch('/auth/senha', { senhaAtual, novaSenha })
 }
+
+export function registrar({ nome, email, senha }) {
+  return api.post('/auth/registrar', { nome, email, senha })
+}

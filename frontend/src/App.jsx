@@ -4,9 +4,13 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Animais from './pages/Animais'
 import AnimalDetalhe from './pages/AnimalDetalhe'
 import AnimalFormulario from './pages/AnimalFormulario'
-import EmConstrucao from './pages/EmConstrucao'
+import AnimalHistorico from './pages/AnimalHistorico'
+import ArquivarAnimal from './pages/ArquivarAnimal'
+import ArquivamentoDetalhe from './pages/ArquivamentoDetalhe'
+import Arquivamentos from './pages/Arquivamentos'
 import Login from './pages/Login'
 import TrocarSenha from './pages/TrocarSenha'
+import VoluntarioNovo from './pages/VoluntarioNovo'
 
 export default function App() {
   return (
@@ -23,16 +27,17 @@ export default function App() {
           <Route path="/animais/:id/editar" element={<AnimalFormulario />} />
           <Route
             path="/animais/:id/historico"
-            element={<EmConstrucao titulo="Histórico do Animal" />}
+            element={<AnimalHistorico />}
           />
 
           <Route element={<ProtectedRoute papel="COORDENADOR" />}>
             <Route
               path="/voluntarios/novo"
-              element={<EmConstrucao titulo="Cadastro de Voluntário" />}
+              element={<VoluntarioNovo />}
             />
-            <Route path="/arquivamentos" element={<EmConstrucao titulo="Arquivamentos" />} />
-            <Route path="/animais/:id/arquivar" element={<EmConstrucao titulo="Arquivar Animal" />} />
+            <Route path="/arquivamentos" element={<Arquivamentos />} />
+            <Route path="/arquivamentos/:idAnimal" element={<ArquivamentoDetalhe />} />
+            <Route path="/animais/:id/arquivar" element={<ArquivarAnimal />} />
           </Route>
         </Route>
       </Route>

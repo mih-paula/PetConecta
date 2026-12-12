@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, PawPrint } from 'lucide-react'
 import { buscarPorId } from '../api/animais'
 import { ApiError } from '../api/client'
+import ProntuarioSecao from '../components/prontuario/ProntuarioSecao'
 import { useAuth } from '../context/AuthContext'
 import { formatarData, formatarDataHora } from '../utils/data'
 
@@ -52,6 +53,17 @@ export default function AnimalDetalhe() {
     }
   }, [id])
 
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [mensagem, setMensagem] = useState('')
+
+  useEffect(() => {
+    if (location.state?.mensagem) {
+      setMensagem(location.state.mensagem)
+      navigate(`/animais/${id}`, { replace: true })
+    }
+  }, [location.state, navigate, id])
+
   if (carregando) {
     return (
       <section className="mx-auto max-w-5xl">
@@ -97,6 +109,15 @@ export default function AnimalDetalhe() {
         <ArrowLeft className="h-5 w-5" /> Voltar
       </Link>
 
+      {mensagem && (
+        <p
+          role="status"
+          className="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800"
+        >
+          {mensagem}
+        </p>
+      )}
+
       <div className="rounded-3xl border border-brand-border bg-brand-cream p-8 shadow-2xl">
         {/* Cabeçalho */}
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4 border-b border-brand-border pb-6">
@@ -107,6 +128,7 @@ export default function AnimalDetalhe() {
             <div>
               <h1 className="text-3xl font-extrabold text-brand-blue">{animal.nome}</h1>
               <p className="text-lg font-bold text-gray-600">{detalhes.join(' · ')}</p>
+              <p className="text-sm font-bold text-gray-400">Cód. {animal.id}</p>
             </div>
           </div>
           <div className="text-right">
@@ -136,7 +158,9 @@ export default function AnimalDetalhe() {
           <InfoBasica rotulo="Última Edição" valor={formatarDataHora(animal.ultimaEdicao) || '—'} />
         </div>
 
-        {/* Seção reservada para prontuário, vacinas e doenças (B1). */}
+        <div className="mb-6">
+          <ProntuarioSecao idAnimal={animal.id} />
+        </div>
 
         {/* Rodapé de ações */}
         <div className="flex flex-wrap items-center gap-3 border-t border-brand-border pt-6">

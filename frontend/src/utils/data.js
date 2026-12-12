@@ -12,3 +12,10 @@ export function formatarDataHora(valor) {
   if (Number.isNaN(data.getTime())) return String(valor)
   return data.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 }
+
+export function dataDeHoje() {
+  const agora = new Date()
+  const mes = String(agora.getMonth() + 1).padStart(2, '0')
+  const dia = String(agora.getDate()).padStart(2, '0')
+  return `${agora.getFullYear()}-${mes}-${dia}`
+}

@@ -1,4 +1,4 @@
-import Campo from './Campo'
+import Campo from '../Campo'
 import { SEXOS, TIPOS } from '../../utils/animal'
 
 const inputClasses =

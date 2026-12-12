@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { PawPrint } from 'lucide-react'
-import { listar } from '../api/animais'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { PawPrint, Search } from 'lucide-react'
+import { buscarPorId, listar } from '../api/animais'
 import { ApiError } from '../api/client'
 
 const TIPOS = ['CANINO', 'FELINO', 'AVE']
@@ -23,6 +23,7 @@ function CartaoAnimal({ animal }) {
         <div>
           <h3 className="text-xl font-extrabold text-brand-blue">{animal.nome}</h3>
           <p className="text-sm font-bold text-gray-500">{detalhes.join(' · ')}</p>
+          <p className="text-xs font-bold text-gray-400">Cód. {animal.id}</p>
         </div>
       </div>
 
@@ -55,29 +56,72 @@ function CartaoAnimal({ animal }) {
 }
 
 export default function Animais() {
+  const [busca, setBusca] = useState('')
+  const [consulta, setConsulta] = useState({ modo: 'nome', nome: '' })
   const [tipo, setTipo] = useState('')
   const [page, setPage] = useState(0)
   const [dados, setDados] = useState(null)
+  const [animalCodigo, setAnimalCodigo] = useState(null)
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  const [erroCodigo, setErroCodigo] = useState('')
+
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [mensagem, setMensagem] = useState('')
+
+  useEffect(() => {
+    if (location.state?.mensagem) {
+      setMensagem(location.state.mensagem)
+      navigate('/animais', { replace: true })
+    }
+  }, [location.state, navigate])
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const texto = busca.trim()
+      if (texto !== '' && /^\d+$/.test(texto)) {
+        setConsulta({ modo: 'codigo', codigo: texto })
+      } else {
+        setConsulta({ modo: 'nome', nome: texto })
+      }
+      setPage(0)
+    }, 400)
+    return () => clearTimeout(timer)
+  }, [busca])
 
   useEffect(() => {
     let ativo = true
     setCarregando(true)
     setErro('')
+    setErroCodigo('')
 
-    listar({ tipo, page, size: TAMANHO_PAGINA })
+    const requisicao =
+      consulta.modo === 'codigo'
+        ? buscarPorId(consulta.codigo)
+        : listar({ nome: consulta.nome, tipo, page, size: TAMANHO_PAGINA })
+
+    requisicao
       .then((resultado) => {
-        if (ativo) setDados(resultado)
+        if (!ativo) return
+        if (consulta.modo === 'codigo') {
+          setAnimalCodigo(resultado)
+          setDados(null)
+        } else {
+          setDados(resultado)
+          setAnimalCodigo(null)
+        }
       })
       .catch((e) => {
         if (!ativo) return
+        if (e instanceof ApiError && e.status === 401) return
         setDados(null)
-        setErro(
-          e instanceof ApiError && e.status === 401
-            ? ''
-            : e.message || 'Não foi possível carregar os animais.',
-        )
+        setAnimalCodigo(null)
+        if (consulta.modo === 'codigo') {
+          setErroCodigo(`Animal com código ${consulta.codigo} não encontrado.`)
+        } else {
+          setErro(e.message || 'Não foi possível carregar os animais.')
+        }
       })
       .finally(() => {
         if (ativo) setCarregando(false)
@@ -86,20 +130,48 @@ export default function Animais() {
     return () => {
       ativo = false
     }
-  }, [tipo, page])
+  }, [consulta, tipo, page])
 
   const animais = dados?.content ?? []
   const paginaAtual = dados?.number ?? 0
   const totalPages = dados?.totalPages ?? 0
+  const modoCodigo = consulta.modo === 'codigo'
+  const temBusca = busca.trim() !== ''
 
   function aoMudarTipo(event) {
     setTipo(event.target.value)
     setPage(0)
   }
 
+  function limparBusca() {
+    setBusca('')
+    setErroCodigo('')
+  }
+
   return (
     <section className="mx-auto max-w-6xl">
+      {mensagem && (
+        <p
+          role="status"
+          className="mb-4 rounded-lg bg-green-50 px-4 py-3 text-sm font-bold text-green-700"
+        >
+          {mensagem}
+        </p>
+      )}
+
       <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-brand-border bg-brand-cream p-4 shadow-md">
+        <div className="relative min-w-[220px] flex-1">
+          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-brand-blue/50" />
+          <input
+            type="text"
+            value={busca}
+            onChange={(event) => setBusca(event.target.value)}
+            aria-label="Pesquisar por nome ou código"
+            className="w-full rounded-xl border-2 border-brand-border bg-white py-2 pl-10 pr-4 text-sm font-semibold text-brand-blue outline-none focus:border-brand-orange"
+            placeholder="Pesquisar por nome ou código..."
+          />
+        </div>
+
         <select
           value={tipo}
           onChange={aoMudarTipo}
@@ -125,13 +197,43 @@ export default function Animais() {
         </div>
       )}
 
-      {!carregando && !erro && animais.length === 0 && (
-        <div className="rounded-2xl border border-brand-border bg-brand-cream p-6 text-center font-bold text-gray-600">
-          Nenhum animal encontrado.
+      {!carregando && modoCodigo && !animalCodigo && (
+        <div className="rounded-2xl border border-brand-border bg-brand-cream p-6 text-center">
+          <p className="font-bold text-gray-600">{erroCodigo}</p>
+          {temBusca && (
+            <button
+              type="button"
+              onClick={limparBusca}
+              className="mt-3 rounded-lg border-2 border-brand-blue px-5 py-2 text-sm font-extrabold text-brand-blue transition-colors hover:bg-brand-blue hover:text-white"
+            >
+              Limpar busca
+            </button>
+          )}
         </div>
       )}
 
-      {!carregando && !erro && animais.length > 0 && (
+      {!carregando && modoCodigo && animalCodigo && (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <CartaoAnimal animal={animalCodigo} />
+        </div>
+      )}
+
+      {!carregando && !modoCodigo && !erro && animais.length === 0 && (
+        <div className="rounded-2xl border border-brand-border bg-brand-cream p-6 text-center">
+          <p className="font-bold text-gray-600">Nenhum animal encontrado.</p>
+          {temBusca && (
+            <button
+              type="button"
+              onClick={limparBusca}
+              className="mt-3 rounded-lg border-2 border-brand-blue px-5 py-2 text-sm font-extrabold text-brand-blue transition-colors hover:bg-brand-blue hover:text-white"
+            >
+              Limpar busca
+            </button>
+          )}
+        </div>
+      )}
+
+      {!carregando && !modoCodigo && !erro && animais.length > 0 && (
         <>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {animais.map((animal) => (
