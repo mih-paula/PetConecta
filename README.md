@@ -58,5 +58,6 @@ As credenciais do MySQL ficam no arquivo `.env` (demo: usuário `root`, senha `r
 - **Frontend:** `cd frontend && npm install && npm run dev` (Vite na porta 5173; consome a API em `VITE_API_URL`, padrão `http://localhost:8080`).
 
 ## Observações
+- Não rode o backend local (`cd backend && bash mvnw spring-boot:run`) ao mesmo tempo que o Docker: os dois usam a porta **8080** e vão conflitar.
 - O schema é validado pelo Hibernate (`ddl-auto=validate`); o banco é criado pelo script SQL, não pelo Hibernate.
-- A autenticação usa HTTP Basic de forma provisória (JWT planejado para futuras versões).
+- A autenticação usa HTTP Basic de forma provisória (JWT planejado para futuras versões)
