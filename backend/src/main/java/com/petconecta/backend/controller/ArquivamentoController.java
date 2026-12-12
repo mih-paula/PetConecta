@@ -1,5 +1,6 @@
 package com.petconecta.backend.controller;
 
+import com.petconecta.backend.dto.ArquivamentoDetalheResponse;
 import com.petconecta.backend.dto.ArquivarAdocaoRequest;
 import com.petconecta.backend.dto.ArquivarObitoRequest;
 import com.petconecta.backend.model.UsuarioDetails;
@@ -23,6 +24,11 @@ public class ArquivamentoController {
 
     public ArquivamentoController(ArquivamentoService arquivamentoService) {
         this.arquivamentoService = arquivamentoService;
+    }
+
+    @GetMapping
+    public ArquivamentoDetalheResponse detalhar(@PathVariable Long id){
+        return arquivamentoService.detalhar(id);
     }
 
     @PostMapping("/adocao")
