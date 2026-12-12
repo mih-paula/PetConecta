@@ -3,6 +3,7 @@ package com.petconecta.backend.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 @Entity
 @Table(name = "historico")

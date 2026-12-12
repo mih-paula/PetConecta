@@ -94,8 +94,8 @@ public class HistoricoService {
         if (dto.getTipo() == null) {
             throw new IllegalArgumentException("O tipo do histórico é obrigatório.");
         }
-        if (dto.getIdAnimal() == null) {
-            throw new IllegalArgumentException("O animal é obrigatório.");
+        if (dto.getIdAnimal() != null) {
+            historico.setAnimal(buscarAnimal(dto.getIdAnimal()));
         }
 
         historico.setTipo(dto.getTipo());
@@ -119,6 +119,11 @@ public class HistoricoService {
         if (historico.getAnimal() != null) {
             dto.setIdAnimal(historico.getAnimal().getId());
             dto.setNomeAnimal(historico.getAnimal().getNome());
+        }
+
+        if (historico.getAdicionadoPor() != null) {
+            dto.setAdicionadoPorId(historico.getAdicionadoPor().getId());
+            dto.setAdicionadoPorNome(historico.getAdicionadoPor().getNome());
         }
         return dto;
     }

@@ -1,7 +1,5 @@
 package com.petconecta.backend.dto;
-
 import com.petconecta.backend.model.TipoHistorico;
-import com.petconecta.backend.model.Usuario;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -12,7 +10,7 @@ public class HistoricoRequest {
     @NotNull(message = "O tipo do histórico é obrigatório")
     private TipoHistorico tipo;
 
-    @Size(max = 5000, message = "A descrição deve ter no máximo 5000 caracteres")
+    @Size(max = 1000, message = "A descrição deve ter no máximo 1000 caracteres")
     private String descricao;
 
     @NotNull(message = "A data é obrigatória")
