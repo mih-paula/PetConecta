@@ -119,7 +119,7 @@ SELECT * FROM usuario;
 
 INSERT INTO tb_animais (id, nome, tipo, raca_especie, sexo, idade, peso, status_arquivamento, disponivel_adocao, data_chegada, adicionado_por_id, editado_por_id) VALUES
 (1, 'Rex',  'CANINO', 'Vira-lata', 0, 3, 12.5, FALSE, TRUE,  '2025-11-01', 1, NULL),
-(2, 'Mimi', 'FELINO', 'Siamês',    1, 2, 4.2,  FALSE, TRUE,  '2025-12-10', 2, NULL),
+(2, 'Mimi', 'FELINO', 'Persa',    1, 2, 4.2,  FALSE, TRUE,  '2025-12-10', 2, NULL),
 (3, 'Luna', 'CANINO', 'Poodle',    1, 5, 8.0,  TRUE,  FALSE, '2025-09-20', 1, 1),
 (4, 'Kiko', 'AVE',    'Calopsita', 0, 1, 0.1,  FALSE, TRUE,  '2026-01-15', 3, NULL);
 
@@ -183,5 +183,7 @@ UNION
 SELECT h.id_historico, p.id_prontuario
 FROM historico h
 RIGHT JOIN prontuario p ON p.id_prontuario = h.id_prontuario;
+
+
 
 
