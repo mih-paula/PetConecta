@@ -100,7 +100,7 @@ data_obito DATE NOT NULL
 );
 
 INSERT INTO endereco (id_endereco, uf, cidade, bairro, rua, numero_casa) VALUES
-(1, 'PA', 'Marabá', 'Nova Marabá', 'Folha 30', 100),
+(1, 'PA', 'Maraba', 'Nova Maraba', 'Folha 30', 100),
 (2, 'PA', 'Parauapebas', 'Bairro Velho', 'Rua das Flores', 123);
 
 SELECT * FROM endereco;
@@ -130,7 +130,7 @@ INSERT INTO prontuario (id_prontuario, id_animal, estado_saude, situacao_castrad
 
 INSERT INTO vacina (id_vacina, id_prontuario, vacina, data_vacina) VALUES
 (1, 1, 'V8', '2025-11-05'),
-(2, 1, 'Antirrábica', '2025-12-01'),
+(2, 1, 'antirrabica', '2025-12-01'),
 (3, 2, 'V3', '2026-01-10');
 
 INSERT INTO historico (id_historico, tipo, descricao, data, id_animal, id_prontuario, adicionado_por_id) VALUES
