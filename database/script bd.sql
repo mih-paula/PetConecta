@@ -100,7 +100,7 @@ data_obito DATE NOT NULL
 );
 
 INSERT INTO endereco (id_endereco, uf, cidade, bairro, rua, numero_casa) VALUES
-(1, 'PA', 'Marabá', 'Nova Marabá', 'Folha 31', 100),
+(1, 'PA', 'Marabá', 'Nova Marabá', 'Folha 30', 100),
 (2, 'PA', 'Parauapebas', 'Bairro Velho', 'Rua das Flores', 123);
 
 SELECT * FROM endereco;
