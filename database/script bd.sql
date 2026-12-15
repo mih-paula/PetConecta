@@ -141,7 +141,7 @@ INSERT INTO historico (id_historico, tipo, descricao, data, id_animal, id_prontu
 (5, 'CONSULTA', 'Retorno pós-adoção', '2026-03-15', 3, NULL, 1);
 
 INSERT INTO adotante (id_adotante, nome_completo, telefone, id_endereco) VALUES
-(1, 'João Silva', '(94) 98888-1111', 1),
+(1, 'Jorge Silva', '(94) 98888-1111', 1),
 (2, 'Ana Souza',  '(94) 98888-2222', 2);
 
 INSERT INTO arquivamento (id_arquivamento, data_arquivamento, tipo, arquivado_por, id_animal) VALUES
